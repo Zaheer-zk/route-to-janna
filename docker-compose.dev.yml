@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: route-to-janna-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: route_to_janna
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: zxcvbnmn
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d route_to_janna"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: node:22-alpine
+    container_name: route-to-janna-web-dev
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:zxcvbnmn@postgres:5432/route_to_janna?schema=public
+      NEXTAUTH_SECRET: change-this-with-openssl-rand-base64-32
+      NEXTAUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      RAZORPAY_KEY_ID: ""
+      RAZORPAY_KEY_SECRET: ""
+      RAZORPAY_WEBHOOK_SECRET: ""
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+    command: sh -c "npm install && npm run db:generate && npx prisma db push && npm run dev -- --hostname 0.0.0.0"
+
+volumes:
+  postgres-dev-data:
+  node-modules:

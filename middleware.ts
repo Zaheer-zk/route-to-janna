@@ -1,0 +1,45 @@
+import { withAuth } from "next-auth/middleware";
+import { NextResponse } from "next/server";
+
+export default withAuth(
+  function middleware(request) {
+    const token = request.nextauth.token;
+    const pathname = request.nextUrl.pathname;
+    const role = token?.role;
+
+    if (pathname === "/admin/login" || pathname === "/teacher/login") {
+      return NextResponse.next();
+    }
+
+    if (
+      pathname.startsWith("/admin") &&
+      role !== "ADMIN" &&
+      role !== "SUPER_ADMIN"
+    ) {
+      return NextResponse.redirect(new URL("/unauthorized", request.url));
+    }
+
+    if (pathname.startsWith("/teacher") && role !== "TEACHER") {
+      return NextResponse.redirect(new URL("/unauthorized", request.url));
+    }
+
+    return NextResponse.next();
+  },
+  {
+    callbacks: {
+      authorized: ({ token }) => Boolean(token),
+    },
+  },
+);
+
+export const config = {
+  matcher: [
+    "/admin/:path*",
+    "/teacher/:path*",
+    "/dashboard/:path*",
+    "/my-courses/:path*",
+    "/learn/:path*",
+    "/grades/:path*",
+    "/certificates/:path*",
+  ],
+};

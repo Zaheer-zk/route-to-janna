@@ -1,4 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Route to Janna LMS
+
+Custom open-source LMS foundation for an Alimiyat institute.
+
+## Stack
+
+- Next.js + React + TypeScript
+- PostgreSQL + Prisma
+- Auth.js / NextAuth
+- Tailwind CSS + shadcn-style components
+- Razorpay
+- Ubuntu + Nginx + Cloudflare ready
+
+## Scripts
+
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run db:generate
+npm run db:migrate
+npm run db:deploy
+```
+
+## Project Docs
+
+- `docs/README.md`
+- `docs/ARCHITECTURE.md`
+- `docs/FEATURES.md`
+- `docs/ROUTES.md`
+- `docs/AUTH_AND_CREDENTIALS.md`
+- `docs/DATABASE.md`
+- `docs/PAYMENTS.md`
+- `docs/DEPLOYMENT.md`
+- `docs/DOCKER.md`
+- `docs/CHANGELOG.md`
+- `docs/FOLDER_STRUCTURE.md`
+- `docs/UBUNTU_DEPLOYMENT.md`
 
 ## Getting Started
 
