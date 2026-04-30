@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { ApiLoadingProvider } from "@/components/providers/api-loading-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import "./globals.css";
@@ -15,13 +17,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <AuthProvider>
-          <SiteHeader />
-          <div className="flex flex-1 flex-col">{children}</div>
-          <SiteFooter />
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <ApiLoadingProvider>
+              <SiteHeader />
+              <div className="flex flex-1 flex-col">{children}</div>
+              <SiteFooter />
+            </ApiLoadingProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

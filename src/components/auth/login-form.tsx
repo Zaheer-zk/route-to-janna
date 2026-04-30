@@ -7,10 +7,11 @@ import { signIn } from "next-auth/react";
 import { FormEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 
 export function LoginForm({
-  callbackUrl = "/dashboard",
+  callbackUrl = "/post-login",
   forgotPasswordHref = "/forgot-password",
   registerHref = "/register",
   submitLabel = "Login",
@@ -23,11 +24,16 @@ export function LoginForm({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    email?: string[];
+    password?: string[];
+  }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setFieldErrors({});
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
@@ -35,26 +41,42 @@ export function LoginForm({
     const password = String(formData.get("password") ?? "");
     const nextUrl = searchParams.get("callbackUrl") ?? callbackUrl;
 
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-      callbackUrl: nextUrl,
-    });
+    const nextFieldErrors = {
+      email: !email.includes("@") ? ["Enter a valid email address."] : undefined,
+      password:
+        password.length < 8 ? ["Password must be at least 8 characters."] : undefined,
+    };
 
-    setIsSubmitting(false);
-
-    if (!result?.ok) {
-      setError("Invalid email or password.");
+    if (nextFieldErrors.email || nextFieldErrors.password) {
+      setFieldErrors(nextFieldErrors);
+      setIsSubmitting(false);
       return;
     }
 
-    router.push(result.url ?? nextUrl);
-    router.refresh();
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+        callbackUrl: nextUrl,
+      });
+
+      if (!result?.ok) {
+        setError("Invalid email or password.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      router.push(result.url ?? nextUrl);
+      router.refresh();
+    } catch {
+      setError("Login failed. Please try again.");
+      setIsSubmitting(false);
+    }
   }
 
   return (
-    <form className="space-y-5" method="post" onSubmit={onSubmit}>
+    <form className="space-y-5" method="post" noValidate onSubmit={onSubmit}>
       <div className="space-y-2">
         <label className="text-sm font-medium" htmlFor="email">
           Email address
@@ -67,6 +89,7 @@ export function LoginForm({
           required
           type="email"
         />
+        <FieldError errors={fieldErrors.email} />
       </div>
 
       <div className="space-y-2">
@@ -90,6 +113,7 @@ export function LoginForm({
           required
           type="password"
         />
+        <FieldError errors={fieldErrors.password} />
       </div>
 
       {error ? (

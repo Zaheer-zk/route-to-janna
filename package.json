@@ -11,6 +11,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed/users.ts",
     "docker:dev": "docker compose -f docker-compose.dev.yml up",
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down",
@@ -45,6 +46,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

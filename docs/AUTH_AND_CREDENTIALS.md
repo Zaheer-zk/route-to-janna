@@ -46,6 +46,25 @@ The credentials provider:
 - creates a JWT session
 - stores role in session token
 
+After login, users are sent to:
+
+```txt
+/post-login
+```
+
+That route redirects by role:
+
+```txt
+SUPER_ADMIN -> /admin
+ADMIN -> /admin
+TEACHER -> /teacher
+STUDENT -> /dashboard
+```
+
+If a logged-in user opens `/login`, `/register`, `/admin/login`, or
+`/teacher/login`, the page redirects them to their role home instead of showing
+the auth form again.
+
 ## Logout
 
 Header logout uses:
@@ -53,6 +72,9 @@ Header logout uses:
 ```txt
 signOut({ callbackUrl: "/login" })
 ```
+
+The navbar shows the logged-in user's name/email and links it to the correct
+role dashboard.
 
 ## Roles
 
@@ -62,6 +84,13 @@ Current roles in Prisma:
 - `ADMIN`
 - `TEACHER`
 - `STUDENT`
+
+Route protection:
+
+- Admin routes require `ADMIN` or `SUPER_ADMIN`.
+- Teacher routes require `TEACHER`.
+- Student routes require `STUDENT`.
+- Wrong-role access redirects to the correct role home.
 
 ## Admin-Created Accounts
 
@@ -104,4 +133,19 @@ created manually by one of these methods:
 - direct database insert
 - temporary setup route removed after use
 
-Recommended next task: create a secure seed script for the first admin.
+Current seed command:
+
+```bash
+npm run db:seed
+```
+
+Local seed users:
+
+```txt
+superadmin@routetojanna.test / ChangeMe@123456 / SUPER_ADMIN
+admin@routetojanna.test / ChangeMe@123456 / ADMIN
+teacher@routetojanna.test / ChangeMe@123456 / TEACHER
+student@routetojanna.test / ChangeMe@123456 / STUDENT
+```
+
+Use these only for development. Change all passwords before production.

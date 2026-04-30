@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { db } from "@/lib/db";
 import { getRazorpayClient } from "@/lib/razorpay";
 
 const orderSchema = z.object({
   amountInr: z.number().int().positive(),
   purpose: z.enum(["COURSE", "DONATION", "PRODUCT"]),
   referenceId: z.string().optional(),
+  userId: z.string().optional(),
+  courseId: z.string().optional(),
 });
 
 export async function POST(request: Request) {
@@ -25,6 +28,17 @@ export async function POST(request: Request) {
     notes: {
       purpose: parsed.data.purpose,
       referenceId: parsed.data.referenceId ?? "",
+    },
+  });
+
+  await db.payment.create({
+    data: {
+      amountInr: parsed.data.amountInr,
+      purpose: parsed.data.purpose,
+      razorpayOrderId: order.id,
+      userId: parsed.data.userId || null,
+      courseId: parsed.data.courseId || null,
+      status: "PENDING",
     },
   });
 

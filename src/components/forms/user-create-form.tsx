@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 
 export function UserCreateForm({
@@ -14,12 +15,18 @@ export function UserCreateForm({
 }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    email?: string[];
+    name?: string[];
+    password?: string[];
+  }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
     setError("");
+    setFieldErrors({});
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
@@ -32,36 +39,61 @@ export function UserCreateForm({
       assignedCourses: String(formData.get("assignedCourses") ?? ""),
     };
 
-    const response = await fetch("/api/admin/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    const data = (await response.json()) as {
-      error?: string;
-      user?: { name: string | null; email: string };
+    const nextFieldErrors = {
+      name:
+        payload.name.trim().length < 2
+          ? ["Full name must be at least 2 characters."]
+          : undefined,
+      email: !payload.email.includes("@")
+        ? ["Enter a valid email address."]
+        : undefined,
+      password:
+        payload.password.length < 8
+          ? ["Password must be at least 8 characters."]
+          : undefined,
     };
 
-    setIsSubmitting(false);
-
-    if (!response.ok) {
-      setError(data.error ?? "Could not create account.");
+    if (nextFieldErrors.name || nextFieldErrors.email || nextFieldErrors.password) {
+      setFieldErrors(nextFieldErrors);
+      setIsSubmitting(false);
       return;
     }
 
-    event.currentTarget.reset();
-    setMessage(`${data.user?.name ?? data.user?.email} created successfully.`);
+    try {
+      const response = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await response.json()) as {
+        error?: string;
+        user?: { name: string | null; email: string };
+      };
+
+      if (!response.ok) {
+        setError(data.error ?? "Could not create account.");
+        return;
+      }
+
+      event.currentTarget.reset();
+      setMessage(`${data.user?.name ?? data.user?.email} created successfully.`);
+    } catch {
+      setError("Could not create account. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
-    <form className="grid max-w-2xl gap-5" method="post" onSubmit={onSubmit}>
+    <form className="grid max-w-2xl gap-5" method="post" noValidate onSubmit={onSubmit}>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-medium" htmlFor={`${role}-name`}>
             Full name
           </label>
           <Input id={`${role}-name`} name="name" placeholder="Enter full name" required />
+          <FieldError errors={fieldErrors.name} />
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium" htmlFor={`${role}-email`}>
@@ -74,6 +106,7 @@ export function UserCreateForm({
             required
             type="email"
           />
+          <FieldError errors={fieldErrors.email} />
         </div>
       </div>
 
@@ -90,6 +123,7 @@ export function UserCreateForm({
             required
             type="password"
           />
+          <FieldError errors={fieldErrors.password} />
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium" htmlFor={`${role}-status`}>

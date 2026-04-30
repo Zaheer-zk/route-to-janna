@@ -1,106 +1,200 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ShieldCheck, Trophy } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  CalendarDays,
+  CirclePlay,
+  GraduationCap,
+  Languages,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  Users,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
 
-const featuredCourses = [
+const liveCourses = [
   {
     title: "Foundations of Alimiyat",
+    status: "Current Live",
     duration: "12 weeks",
     description: "A structured introduction to essential Islamic sciences.",
   },
   {
     title: "Quran Reading Planner",
-    duration: "Short course",
+    status: "Famous Short Course",
+    duration: "4 weeks",
     description: "A guided plan for consistent recitation and revision.",
   },
   {
     title: "Islamic Q&A Methodology",
+    status: "Upcoming",
     duration: "6 weeks",
     description: "Learn how scholarly answers are researched and presented.",
   },
 ];
 
+const instituteDetails = [
+  {
+    title: "Step-by-step learning",
+    description: "Students move from lecture to quiz to progress tracking without confusion.",
+    icon: BookOpen,
+  },
+  {
+    title: "Secure student access",
+    description: "Private dashboards keep grades, lectures, and communication inside the LMS.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Verified certificates",
+    description: "Certificates include unique IDs, QR codes, and online verification.",
+    icon: Trophy,
+  },
+  {
+    title: "Future language support",
+    description: "Designed for English, Roman English, and future international languages.",
+    icon: Languages,
+  },
+];
+
+const testimonials = [
+  {
+    name: "Student Learner",
+    text: "The course flow feels clear and disciplined. Each lecture naturally leads into revision and assessment.",
+  },
+  {
+    name: "Parent Feedback",
+    text: "The dashboard makes progress visible and gives confidence that learning is being tracked properly.",
+  },
+  {
+    name: "Teacher Review",
+    text: "Manual checking and structured quizzes help maintain academic quality while still keeping the system simple.",
+  },
+];
+
+const awards = [
+  "Certificate verification ready",
+  "Secure LMS architecture",
+  "Mobile-responsive platform",
+  "Role-based admin system",
+];
+
 export default function Home() {
   return (
     <main>
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center px-6 py-16">
-          <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              Alimiyat Institute LMS
-            </p>
-            <h1 className="text-4xl font-semibold leading-tight text-foreground md:text-6xl">
-              {siteConfig.name}
+      <section className="relative overflow-hidden border-b border-white/70 dark:border-white/10">
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,#fff9ee_0%,#f7f0e3_44%,#dfeee8_100%)] dark:bg-[linear-gradient(115deg,#10201c_0%,#0b1714_48%,#123329_100%)]" />
+        <div className="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/18 blur-3xl" />
+        <div className="relative mx-auto grid min-h-[82vh] max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm font-medium text-ink-soft shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/10">
+              <Sparkles className="size-4 text-accent" />
+              Alimiyat Institute
+            </div>
+            <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight text-foreground md:text-7xl">
+              Learn Alimiyat with clarity, discipline, and verified progress.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              A calm, secure, and step-by-step learning portal for courses,
-              live classes, lectures, quizzes, grades, and certificates.
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
+              {siteConfig.name} is a secure online institute platform for live
+              classes, guided lectures, quizzes, grades, progress tracking, and
+              professional certificates.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
                 <Link href="/courses">
-                  View Courses <ArrowRight className="size-4" />
+                  Explore Courses <ArrowRight className="size-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/login">Student Login</Link>
+                <Link href="/login">
+                  <CirclePlay className="size-4" />
+                  Student Login
+                </Link>
               </Button>
+            </div>
+            <div className="mt-10 grid max-w-2xl gap-3 text-sm text-muted-foreground sm:grid-cols-3">
+              <p className="flex items-center gap-2">
+                <BadgeCheck className="size-4 text-primary" />
+                Live Zoom classes
+              </p>
+              <p className="flex items-center gap-2">
+                <BadgeCheck className="size-4 text-primary" />
+                Lecture quizzes
+              </p>
+              <p className="flex items-center gap-2">
+                <BadgeCheck className="size-4 text-primary" />
+                QR certificates
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/80 bg-white/70 p-4 shadow-[0_30px_80px_rgb(16_32_28/0.16)] backdrop-blur-xl dark:border-white/10 dark:bg-white/10">
+            <div className="rounded-[1.5rem] bg-[#10201c] p-6 text-white dark:bg-[#07110f]">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm text-white/56">Institute dashboard</p>
+                  <h2 className="mt-2 text-2xl font-semibold">
+                    Courses, progress, and certificates in one place.
+                  </h2>
+                </div>
+                <span className="flex size-12 items-center justify-center rounded-md bg-accent text-accent-foreground">
+                  <GraduationCap className="size-6" />
+                </span>
+              </div>
+
+              <div className="mt-8 grid gap-4">
+                {[
+                  ["Active courses", "03"],
+                  ["Student progress", "Tracked"],
+                  ["Certificate status", "Verified"],
+                ].map(([label, value]) => (
+                  <div
+                    className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.06] p-4"
+                    key={label}
+                  >
+                    <span className="text-sm text-white/70">{label}</span>
+                    <span className="font-semibold text-accent">{value}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-14">
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader>
-              <BookOpen className="size-5 text-primary" />
-              <CardTitle>Structured Courses</CardTitle>
-            </CardHeader>
-            <CardContent>
-              Lecture-wise modules, materials, quizzes, grades, and progress.
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <ShieldCheck className="size-5 text-primary" />
-              <CardTitle>Secure Access</CardTitle>
-            </CardHeader>
-            <CardContent>
-              Role-based dashboards for students, teachers, and admins.
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <Trophy className="size-5 text-primary" />
-              <CardTitle>Verified Certificates</CardTitle>
-            </CardHeader>
-            <CardContent>
-              PDF certificates with unique IDs, QR codes, and verification.
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <div className="mb-6 flex items-end justify-between gap-4">
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-7 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold">Featured Courses</h2>
-            <p className="mt-2 text-muted-foreground">
-              Start with a clear path from enrollment to certification.
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+              Courses
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+              Famous and Current Live Courses
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">
+              Courses are designed with a clean flow from enrollment to lectures,
+              quizzes, grades, and certificates.
             </p>
           </div>
-          <Link className="text-sm font-medium text-primary" href="/courses">
+          <Link className="text-sm font-semibold text-primary" href="/courses">
             All courses
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {featuredCourses.map((course) => (
-            <Card key={course.title}>
+        <div className="grid gap-5 md:grid-cols-3">
+          {liveCourses.map((course) => (
+            <Card className="overflow-hidden" key={course.title}>
+              <div className="h-2 bg-gradient-to-r from-primary via-accent to-[#5c8fbd]" />
               <CardHeader>
+                <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                  <CalendarDays className="size-3.5" />
+                  {course.status}
+                </div>
                 <CardTitle>{course.title}</CardTitle>
                 <p className="text-sm text-muted-foreground">{course.duration}</p>
               </CardHeader>
@@ -109,11 +203,124 @@ export default function Home() {
                   {course.description}
                 </p>
                 <Button asChild variant="outline">
-                  <Link href="/courses/foundations-of-alimiyat">Details</Link>
+                  <Link href="/courses/foundations-of-alimiyat">View details</Link>
                 </Button>
               </CardContent>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-[#10201c] py-16 text-white dark:bg-[#07110f]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+              Institute Details
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+              Built for serious learning, not just video watching.
+            </h2>
+            <p className="mt-5 leading-7 text-white/68">
+              The LMS is designed for disciplined study: students attend live
+              classes, watch lectures, complete quizzes, receive grades, and
+              earn certificates through a controlled academic flow.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {instituteDetails.map((item) => (
+              <div
+                className="rounded-lg border border-white/10 bg-white/[0.06] p-5"
+                key={item.title}
+              >
+                <item.icon className="size-5 text-accent" />
+                <h3 className="mt-4 font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/64">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+            About
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+            A calm digital institute for Islamic learning.
+          </h2>
+        </div>
+        <div className="space-y-5 text-base leading-8 text-muted-foreground">
+          <p>
+            The institute focuses on clear study paths, teacher-guided learning,
+            respectful communication, and measurable academic progress.
+          </p>
+          <p>
+            Students receive a personal dashboard where courses, lecture
+            completion, quizzes, grades, and certificates are organized in a
+            simple step-by-step experience.
+          </p>
+          <div className="grid gap-3 pt-2 sm:grid-cols-2">
+            <p className="flex items-center gap-2 rounded-md bg-white/60 px-3 py-2 text-sm dark:bg-white/10">
+              <Users className="size-4 text-primary" />
+              Student-first dashboard
+            </p>
+            <p className="flex items-center gap-2 rounded-md bg-white/60 px-3 py-2 text-sm dark:bg-white/10">
+              <ShieldCheck className="size-4 text-primary" />
+              Private LMS interaction
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <div className="mb-7">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+            Testimonials
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+            What learners and reviewers appreciate
+          </h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <Card key={testimonial.name}>
+              <CardHeader>
+                <Quote className="size-5 text-accent" />
+                <CardTitle>{testimonial.name}</CardTitle>
+              </CardHeader>
+              <CardContent>{testimonial.text}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="rounded-[1.5rem] border border-white/80 bg-white/70 p-6 shadow-[0_30px_80px_rgb(16_32_28/0.12)] backdrop-blur dark:border-white/10 dark:bg-white/10 md:p-8">
+          <div className="mb-7 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+                Awards and Trust
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+                Built with credibility from the beginning
+              </h2>
+            </div>
+            <Award className="hidden size-10 text-accent md:block" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {awards.map((award) => (
+              <div
+                className="rounded-lg border border-border bg-card/80 p-4 text-sm font-medium"
+                key={award}
+              >
+                <BadgeCheck className="mb-3 size-5 text-primary" />
+                {award}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>

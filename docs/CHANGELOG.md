@@ -31,6 +31,7 @@ Added public pages:
 Added student pages:
 
 - `/dashboard`
+- `/profile`
 - `/my-courses`
 - `/learn/[courseId]/[lectureId]`
 - `/grades`
@@ -68,6 +69,104 @@ Added:
 - Auth provider.
 - Route middleware.
 - Admin user creation API.
+- Role-based `/post-login` redirect.
+- Auth pages redirect logged-in users to their role home.
+- Middleware redirects wrong-role users to their correct dashboard.
+
+## Role Dashboards
+
+Added:
+
+- Database-backed student dashboard.
+- Database-backed teacher dashboard with assigned courses and upcoming classes.
+- Database-backed admin dashboard with platform counts.
+- Navbar profile/dashboard link based on logged-in user role.
+
+## Fixes
+
+Fixed:
+
+- Theme switcher hydration mismatch by rendering a stable placeholder until the browser theme is available.
+- Removed `next-themes` runtime provider to avoid script-tag render warnings in Next.js 16.
+- Prisma dev singleton now invalidates after schema changes so HMR does not keep an old client without new models.
+- Course create/update validation now accepts short non-empty summaries and descriptions instead of throwing a Zod overlay.
+
+## Validation UX
+
+Added:
+
+- Reusable dynamic-island alert component for form validation feedback.
+- Course create/update forms now return structured server validation errors.
+- Course field errors now render inline instead of crashing into the Next.js dev overlay.
+- Course material forms now return structured validation errors for modules, lectures, and live sessions.
+- Article forms now return structured field validation errors.
+- Teacher/student management forms now return structured field validation errors.
+- Payment validation forms now return structured field validation errors.
+- Login, registration, forgot password, and admin-created user forms now show client-side field validation before API calls.
+
+## Loading UX
+
+Added:
+
+- Global API loading provider that tracks browser `fetch` requests and shows a floating processing indicator.
+- Shared server-action submit button that disables during submit and shows a spinner.
+- Route-level loading screen for page transitions.
+- Logout loading state in the navbar.
+- Async auth and admin-create-user forms now keep submitting state active until navigation or completion, and recover cleanly on failures.
+- Dynamic-island alerts now dismiss by action state token, so repeated identical validation messages can appear on repeated submissions.
+- Dynamic-island alerts and API loading indicators now animate open from a compact pill to full size.
+- Dynamic-island alerts and API loading indicators now share one top-center root position.
+- Dynamic-island overlays now render through `document.body` portals so page/form layout cannot pull them away from viewport center.
+
+## Student Profile
+
+Added:
+
+- Protected `/profile` route.
+- Server-rendered profile details from session user.
+- Enrolled course list from Prisma enrollments.
+- Empty state for students without enrollments.
+
+## Admin Course Management
+
+Added:
+
+- Database-backed `/admin/courses` list.
+- Course creation form connected to Prisma.
+- Course update page.
+- Course materials page.
+- Module creation.
+- Lecture creation with description, material URL, and YouTube reference.
+- Teacher assignment on course form.
+- Live session creation with Zoom links.
+- Group and individual session support.
+
+## Admin Teacher And Student Management
+
+Added:
+
+- Database-backed `/admin/teachers` list.
+- Teacher detail page.
+- Teacher profile update form.
+- Teacher password reset form.
+- Teacher course assignment.
+- Database-backed `/admin/students` list.
+- Student detail page.
+- Student profile update form.
+- Student password reset form.
+- Student course enrollment.
+- Enrollment/progress display for students.
+
+## Article Management
+
+Added:
+
+- Database-backed public `/blog` list.
+- Public article detail page.
+- Admin `/admin/articles` list.
+- Article create page.
+- Article edit page.
+- Publish/unpublish support.
 
 ## Database
 
@@ -77,6 +176,9 @@ Added:
 - PostgreSQL datasource.
 - Prisma adapter for PostgreSQL.
 - Models for users, courses, lectures, quizzes, payments, certificates, and blog posts.
+- `LiveSession` model.
+- Payment validation fields.
+- Seed script for super admin, admin, teacher, and student users.
 
 ## Payments
 
@@ -86,6 +188,24 @@ Added:
 - Razorpay client helper.
 - Razorpay order API.
 - Razorpay webhook route with signature verification.
+- Payment record creation from Razorpay order API.
+- Webhook payment status updates.
+- Admin payment list.
+- Manual payment validation/status updates.
+- Payment validation notes.
+
+## Live Sessions
+
+Added:
+
+- Course live session creation from course materials page.
+- Dedicated `/admin/live-classes` management page.
+- Live class create page.
+- Live class edit page.
+- Group session support.
+- Individual student session support.
+- Zoom link, date/time, course, student, type, and status storage.
+- Field-level validation for live class create and edit forms.
 
 ## Documentation
 

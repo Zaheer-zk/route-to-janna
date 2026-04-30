@@ -1,14 +1,56 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #fbfaf7;
-  --foreground: #1f2a24;
-  --muted: #eef1ec;
-  --muted-foreground: #66736b;
-  --primary: #0f5f4a;
+  --background: #f7f3eb;
+  --foreground: #10201c;
+  --muted: #ede8dd;
+  --muted-foreground: #66706b;
+  --primary: #11624f;
   --primary-foreground: #ffffff;
-  --border: #dde4dc;
-  --card: #ffffff;
+  --accent: #c88a2d;
+  --accent-foreground: #1e1608;
+  --border: #ded6c9;
+  --card: #fffdfa;
+  --surface: #fdf9f1;
+  --ink-soft: #263a34;
+  --shadow-soft: 0 18px 50px rgb(16 32 28 / 0.08);
+  color-scheme: light;
+}
+
+.light {
+  --background: #f7f3eb;
+  --foreground: #10201c;
+  --muted: #ede8dd;
+  --muted-foreground: #66706b;
+  --primary: #11624f;
+  --primary-foreground: #ffffff;
+  --accent: #c88a2d;
+  --accent-foreground: #1e1608;
+  --border: #ded6c9;
+  --card: #fffdfa;
+  --surface: #fdf9f1;
+  --ink-soft: #263a34;
+  --shadow-soft: 0 18px 50px rgb(16 32 28 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #081411;
+  --foreground: #f6f1e8;
+  --muted: #172823;
+  --muted-foreground: #a9b8b2;
+  --primary: #5dd0ae;
+  --primary-foreground: #06120f;
+  --accent: #e2ad55;
+  --accent-foreground: #170f04;
+  --border: #263933;
+  --card: #10201c;
+  --surface: #162823;
+  --ink-soft: #d9e7e1;
+  --shadow-soft: 0 18px 50px rgb(0 0 0 / 0.24);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -18,18 +60,90 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-ink-soft: var(--ink-soft);
   --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgb(200 138 45 / 0.16), transparent 34rem),
+    linear-gradient(180deg, #fffaf1 0%, var(--background) 42%, #f3efe6 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
 
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgb(226 173 85 / 0.12), transparent 34rem),
+    linear-gradient(180deg, #0f211c 0%, var(--background) 48%, #07110f 100%);
+}
+
 a {
   text-underline-offset: 4px;
+}
+
+::selection {
+  background: rgb(17 98 79 / 0.18);
+}
+
+@keyframes dynamic-island-open {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-12px) scaleX(0.42) scaleY(0.72);
+  }
+
+  58% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(2px) scaleX(1.04) scaleY(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes dynamic-island-content {
+  0%,
+  28% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dynamic-island-enter {
+  animation: dynamic-island-open 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.dynamic-island-root {
+  position: fixed;
+  left: 50%;
+  top: 1.25rem;
+  z-index: 50;
+  width: min(calc(100vw - 2rem), 560px);
+  transform: translateX(-50%);
+}
+
+.dynamic-island-enter > * {
+  animation: dynamic-island-content 260ms ease-out 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dynamic-island-enter,
+  .dynamic-island-enter > * {
+    animation: none;
+  }
 }

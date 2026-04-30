@@ -7,16 +7,24 @@ import { signIn } from "next-auth/react";
 import { FormEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 
 export function RegisterForm() {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    confirmPassword?: string[];
+    email?: string[];
+    name?: string[];
+    password?: string[];
+  }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setFieldErrors({});
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
@@ -27,40 +35,72 @@ export function RegisterForm() {
       confirmPassword: String(formData.get("confirmPassword") ?? ""),
     };
 
-    const response = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    const nextFieldErrors = {
+      name:
+        payload.name.trim().length < 2
+          ? ["Full name must be at least 2 characters."]
+          : undefined,
+      email: !payload.email.includes("@")
+        ? ["Enter a valid email address."]
+        : undefined,
+      password:
+        payload.password.length < 8
+          ? ["Password must be at least 8 characters."]
+          : undefined,
+      confirmPassword:
+        payload.confirmPassword !== payload.password
+          ? ["Passwords do not match."]
+          : undefined,
+    };
 
-    const data = (await response.json()) as { error?: string };
-
-    if (!response.ok) {
-      setError(data.error ?? "Registration failed.");
+    if (
+      nextFieldErrors.name ||
+      nextFieldErrors.email ||
+      nextFieldErrors.password ||
+      nextFieldErrors.confirmPassword
+    ) {
+      setFieldErrors(nextFieldErrors);
       setIsSubmitting(false);
       return;
     }
 
-    const result = await signIn("credentials", {
-      email: payload.email,
-      password: payload.password,
-      redirect: false,
-      callbackUrl: "/dashboard",
-    });
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    setIsSubmitting(false);
+      const data = (await response.json()) as { error?: string };
 
-    if (!result?.ok) {
-      router.push("/login");
-      return;
+      if (!response.ok) {
+        setError(data.error ?? "Registration failed.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      const result = await signIn("credentials", {
+        email: payload.email,
+        password: payload.password,
+        redirect: false,
+        callbackUrl: "/post-login",
+      });
+
+      if (!result?.ok) {
+        router.push("/login");
+        return;
+      }
+
+      router.push(result.url ?? "/post-login");
+      router.refresh();
+    } catch {
+      setError("Registration failed. Please try again.");
+      setIsSubmitting(false);
     }
-
-    router.push(result.url ?? "/dashboard");
-    router.refresh();
   }
 
   return (
-    <form className="space-y-5" method="post" onSubmit={onSubmit}>
+    <form className="space-y-5" method="post" noValidate onSubmit={onSubmit}>
       <div className="space-y-2">
         <label className="text-sm font-medium" htmlFor="name">
           Full name
@@ -72,6 +112,7 @@ export function RegisterForm() {
           placeholder="Enter student full name"
           required
         />
+        <FieldError errors={fieldErrors.name} />
       </div>
 
       <div className="space-y-2">
@@ -86,6 +127,7 @@ export function RegisterForm() {
           required
           type="email"
         />
+        <FieldError errors={fieldErrors.email} />
       </div>
 
       <div className="space-y-2">
@@ -101,6 +143,7 @@ export function RegisterForm() {
           required
           type="password"
         />
+        <FieldError errors={fieldErrors.password} />
       </div>
 
       <div className="space-y-2">
@@ -116,6 +159,7 @@ export function RegisterForm() {
           required
           type="password"
         />
+        <FieldError errors={fieldErrors.confirmPassword} />
       </div>
 
       {error ? (

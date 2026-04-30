@@ -8,10 +8,12 @@
 | `/courses` | Course listing |
 | `/courses/[slug]` | Public course details |
 | `/blog` | Articles and Q&A |
+| `/blog/[slug]` | Public article detail |
 | `/donate` | Donations, not zakat |
 | `/verify/[certificateId]` | Public certificate verification |
 | `/checkout` | Payment checkout placeholder |
 | `/unauthorized` | Permission error page |
+| `/post-login` | Role-based redirect after successful login |
 
 ## Auth Routes
 
@@ -30,6 +32,7 @@ Protected by middleware.
 | Route | Purpose |
 | --- | --- |
 | `/dashboard` | Student dashboard |
+| `/profile` | Student profile and enrolled course list |
 | `/my-courses` | Enrolled courses |
 | `/learn/[courseId]/[lectureId]` | Lecture player |
 | `/grades` | Student grades |
@@ -52,13 +55,23 @@ Protected by middleware.
 | `/admin` | Admin dashboard |
 | `/admin/courses` | Manage courses |
 | `/admin/courses/new` | Create course |
+| `/admin/courses/[courseId]/edit` | Update course details |
+| `/admin/courses/[courseId]/materials` | Add modules, materials, links, and YouTube videos |
+| `/admin/live-classes` | Manage Zoom live classes |
+| `/admin/live-classes/new` | Create course group or individual student live class |
+| `/admin/live-classes/[liveClassId]/edit` | Edit live class schedule, link, type, student, course, and status |
+| `/admin/articles` | Manage articles and Q&A |
+| `/admin/articles/new` | Create article |
+| `/admin/articles/[articleId]/edit` | Edit article |
 | `/admin/lectures` | Manage lectures |
 | `/admin/quizzes` | Manage quizzes |
 | `/admin/students` | Manage students |
 | `/admin/students/new` | Create student |
+| `/admin/students/[studentId]` | Update student, reset password, and manage enrollments |
 | `/admin/teachers` | Manage teachers |
 | `/admin/teachers/new` | Create teacher |
-| `/admin/payments` | Manage payments |
+| `/admin/teachers/[teacherId]` | Update teacher, reset password, and assign courses |
+| `/admin/payments` | List, validate, and audit payments |
 
 ## API Routes
 
@@ -77,5 +90,6 @@ Defined in `middleware.ts`.
 
 - `/admin/:path*` requires `ADMIN` or `SUPER_ADMIN`.
 - `/teacher/:path*` requires `TEACHER`.
-- Student LMS routes require any logged-in session.
+- Student LMS routes require `STUDENT`.
+- Wrong-role users are redirected to their correct dashboard.
 - `/admin/login` and `/teacher/login` stay public.

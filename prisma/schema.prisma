@@ -46,6 +46,18 @@ enum CertificateStatus {
   REVOKED
 }
 
+enum LiveSessionType {
+  GROUP
+  INDIVIDUAL
+}
+
+enum LiveSessionStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -62,6 +74,7 @@ model User {
   quizAttempts  QuizAttempt[]
   certificates  Certificate[]
   payments      Payment[]
+  liveSessions  LiveSession[] @relation("StudentLiveSessions")
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 }
@@ -115,6 +128,7 @@ model Course {
   modules     Module[]
   enrollments Enrollment[]
   payments    Payment[]
+  liveSessions LiveSession[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 }
@@ -147,6 +161,23 @@ model Lecture {
   updatedAt      DateTime          @updatedAt
 
   @@unique([moduleId, position])
+}
+
+model LiveSession {
+  id          String            @id @default(cuid())
+  courseId    String
+  studentId   String?
+  title       String
+  description String?
+  zoomLink    String
+  startsAt    DateTime
+  endsAt      DateTime?
+  type        LiveSessionType   @default(GROUP)
+  status      LiveSessionStatus @default(SCHEDULED)
+  course      Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  student     User?             @relation("StudentLiveSessions", fields: [studentId], references: [id], onDelete: SetNull)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
 }
 
 model Enrollment {
@@ -234,7 +265,10 @@ model Payment {
   status          PaymentStatus @default(PENDING)
   razorpayOrderId String?       @unique
   razorpayPaymentId String?     @unique
+  method          String?
   purpose         String
+  validationNotes String?
+  verifiedAt      DateTime?
   user            User?         @relation(fields: [userId], references: [id])
   course          Course?       @relation(fields: [courseId], references: [id])
   createdAt       DateTime      @default(now())

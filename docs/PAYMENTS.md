@@ -57,8 +57,15 @@ This donation is not for zakat.
 
 ## Next Payment Tasks
 
-- Store created order in `Payment`.
 - Add frontend Razorpay checkout script.
-- Update payment status from webhook.
 - Enroll student after successful course payment.
 - Add product order tables for books and planners.
+
+## Current Admin Features
+
+- Payment records are created by the Razorpay order API.
+- Captured payments are marked `PAID` by webhook.
+- Failed payments are marked `FAILED` by webhook.
+- Admin can manually set payment status.
+- Admin can add validation notes.
+- Admin can see pending, paid, failed, and refunded counts.

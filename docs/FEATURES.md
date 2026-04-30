@@ -15,12 +15,18 @@
 - Student login.
 - Admin login.
 - Teacher login.
+- Forgot password form with field-level email validation placeholder.
 - Logout from header after session is active.
+- Login, registration, logout, and API requests show loading feedback.
+- Auth forms show field-level validation before API calls.
+- Repeated form submissions keep validation, success, and loading states consistent.
+- Dynamic-island alerts and API loading indicators animate from compact to expanded state.
 - Protected dashboards by role.
 
 ## Student LMS
 
-- Student dashboard.
+- Database-backed student dashboard with enrolled courses, progress, upcoming classes, and certificates.
+- Student profile page with account details and enrolled courses.
 - My courses page.
 - Lecture player page placeholder.
 - Grades page.
@@ -36,30 +42,64 @@ Planned next:
 
 ## Admin Portal
 
-- Admin dashboard.
-- Manage courses.
-- Create course.
+- Database-backed admin dashboard with platform counts.
+- Manage articles and Q&A posts.
+- Create articles.
+- Edit articles.
+- Publish and unpublish articles.
+- Manage courses with database-backed list view.
+- Create course with title, slug, summary, description, duration, price, image, teacher, and status.
+- Course forms show field validation with a floating dynamic-island style error popup.
+- Server-action admin forms use a shared pending submit button with loading states.
+- Article, user management, payment validation, and course-material forms show field-level validation.
+- Update course details.
+- Add course modules.
+- Add lecture materials, links, descriptions, and YouTube video references.
+- Add course live sessions with Zoom links.
+- Module, lecture, and live session forms show validation errors without crashing the page.
+- Add group live sessions for a full course.
+- Add individual live sessions for a specific enrolled student.
+- Manage live classes from a dedicated admin page.
+- Create and edit live classes connected to a course or assigned to an individual student.
+- Track live class status as scheduled, live, completed, or cancelled.
 - Manage lectures.
 - Manage quizzes.
 - Manage students.
 - Create student.
+- List students with enrollment counts.
+- Update student profile details.
+- Reset student password.
+- Enroll student into courses.
+- View student enrollments and progress.
 - Manage teachers.
 - Create teacher.
+- List teachers with assigned course counts.
+- Update teacher profile details.
+- Reset teacher password.
+- Assign teacher to courses.
 - Manage payments.
+- List all payment records.
+- View Razorpay order/payment IDs.
+- Validate payment status manually.
+- Store validation notes.
+- Track paid, pending, failed, and refunded counts.
 
 Planned next:
 
 - Admin forms connected to course/lecture/quiz database tables.
-- Admin-created student enrollment.
-- Admin-created teacher assignment to courses.
+- Remove/suspend student enrollment.
+- Unassign teachers from courses.
+- Add filtering/search for large user lists.
 
 ## Teacher Portal
 
-- Teacher dashboard placeholder.
+- Database-backed teacher dashboard.
+- Teacher sees assigned courses.
+- Teacher sees enrolled student counts.
+- Teacher sees upcoming course and individual live sessions.
 
 Planned next:
 
-- Assigned course list.
 - Student progress review.
 - Manual answer checking.
 - Internal student communication.
@@ -84,11 +124,13 @@ Current:
 
 - Razorpay client helper.
 - Order creation API.
-- Webhook signature verification stub.
+- Order creation stores pending payment records.
+- Webhook signature verification.
+- Webhook status updates for captured/failed payments.
+- Admin payment list and validation controls.
 
 Planned next:
 
-- Store payment records.
 - Enroll student after successful payment.
 - Donation records.
 - Product/order records for books and planners.

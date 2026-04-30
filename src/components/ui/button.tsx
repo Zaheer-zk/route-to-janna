@@ -3,7 +3,7 @@ import { type ButtonHTMLAttributes, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   asChild?: boolean;
   children: ReactNode;
   variant?: "default" | "outline" | "ghost";
@@ -23,10 +23,10 @@ export function Button({
       className={cn(
         "inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50",
         variant === "default" &&
-          "bg-primary text-primary-foreground hover:bg-primary/90",
+          "bg-primary text-primary-foreground shadow-[0_14px_30px_rgb(17_98_79/0.22)] hover:bg-[#0d4f40]",
         variant === "outline" &&
-          "border border-border bg-card text-foreground hover:bg-muted",
-        variant === "ghost" && "text-foreground hover:bg-muted",
+          "border border-border bg-card/80 text-foreground shadow-sm hover:bg-surface",
+        variant === "ghost" && "text-foreground hover:bg-surface",
         className,
       )}
       {...props}
