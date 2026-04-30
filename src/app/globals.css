@@ -66,7 +66,7 @@
   --color-card: var(--card);
   --color-surface: var(--surface);
   --color-ink-soft: var(--ink-soft);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-poppins), Poppins, Inter, "Segoe UI", Arial, Helvetica, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
@@ -145,5 +145,20 @@ a {
   .dynamic-island-enter,
   .dynamic-island-enter > * {
     animation: none;
+  }
+}
+
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  main {
+    padding: 0 !important;
   }
 }

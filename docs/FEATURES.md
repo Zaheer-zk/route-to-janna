@@ -3,6 +3,7 @@
 ## Public Website
 
 - Home page with institute positioning.
+- Modern Poppins typography with professional fallback fonts.
 - Course listing page.
 - Individual course detail page.
 - Blog/articles and Islamic Q&A placeholder.
@@ -19,6 +20,7 @@
 - Logout from header after session is active.
 - Login, registration, logout, and API requests show loading feedback.
 - Auth forms show field-level validation before API calls.
+- Submit buttons disable during server actions and client API calls to prevent duplicate requests.
 - Repeated form submissions keep validation, success, and loading states consistent.
 - Dynamic-island alerts and API loading indicators animate from compact to expanded state.
 - Protected dashboards by role.
@@ -110,13 +112,15 @@ Current:
 
 - Certificate model exists.
 - Public verification API exists.
+- Admin certificate template editor with background image URL and dynamic text sections.
+- Completed students can generate an issued certificate.
+- Certificate view includes student name, course name, issue date, certificate ID, verification link, and admin-managed template text.
+- Certificate can be printed or saved as PDF from the browser.
 
 Planned next:
 
-- Generate PDF.
 - Add QR code.
 - Unique certificate ID format.
-- Verification page UI connected to API.
 
 ## Payments
 

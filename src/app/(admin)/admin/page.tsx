@@ -21,6 +21,7 @@ const adminLinks = [
   ["Quizzes", "/admin/quizzes"],
   ["Students", "/admin/students"],
   ["Payments", "/admin/payments"],
+  ["Certificates", "/admin/certificates/template"],
 ];
 
 export default async function AdminDashboardPage() {

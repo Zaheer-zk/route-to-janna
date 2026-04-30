@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { signIn } from "next-auth/react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
@@ -29,9 +29,16 @@ export function LoginForm({
     password?: string[];
   }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submittingRef.current) {
+      return;
+    }
+
+    submittingRef.current = true;
     setError("");
     setFieldErrors({});
     setIsSubmitting(true);
@@ -49,6 +56,7 @@ export function LoginForm({
 
     if (nextFieldErrors.email || nextFieldErrors.password) {
       setFieldErrors(nextFieldErrors);
+      submittingRef.current = false;
       setIsSubmitting(false);
       return;
     }
@@ -63,6 +71,7 @@ export function LoginForm({
 
       if (!result?.ok) {
         setError("Invalid email or password.");
+        submittingRef.current = false;
         setIsSubmitting(false);
         return;
       }
@@ -71,6 +80,7 @@ export function LoginForm({
       router.refresh();
     } catch {
       setError("Login failed. Please try again.");
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }

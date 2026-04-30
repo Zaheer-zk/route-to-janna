@@ -29,6 +29,10 @@ export function AuthNav() {
         <Button
           disabled={isSigningOut}
           onClick={() => {
+            if (isSigningOut) {
+              return;
+            }
+
             setIsSigningOut(true);
             void signOut({ callbackUrl: "/login" });
           }}

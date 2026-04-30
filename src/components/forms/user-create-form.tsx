@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
@@ -21,9 +21,16 @@ export function UserCreateForm({
     password?: string[];
   }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submittingRef.current) {
+      return;
+    }
+
+    submittingRef.current = true;
     setMessage("");
     setError("");
     setFieldErrors({});
@@ -55,6 +62,7 @@ export function UserCreateForm({
 
     if (nextFieldErrors.name || nextFieldErrors.email || nextFieldErrors.password) {
       setFieldErrors(nextFieldErrors);
+      submittingRef.current = false;
       setIsSubmitting(false);
       return;
     }
@@ -81,6 +89,7 @@ export function UserCreateForm({
     } catch {
       setError("Could not create account. Please try again.");
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }

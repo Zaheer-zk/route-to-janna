@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
 import { ApiLoadingProvider } from "@/components/providers/api-loading-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import "./globals.css";
+
+const poppins = Poppins({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
   title: "Route to Janna LMS",
@@ -18,7 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body
+        className={`${poppins.variable} flex min-h-full flex-col bg-background text-foreground`}
+      >
         <ThemeProvider>
           <AuthProvider>
             <ApiLoadingProvider>

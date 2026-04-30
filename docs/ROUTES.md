@@ -37,6 +37,7 @@ Protected by middleware.
 | `/learn/[courseId]/[lectureId]` | Lecture player |
 | `/grades` | Student grades |
 | `/certificates` | Student certificates |
+| `/certificates/[certificateId]` | Student certificate view/download |
 
 ## Teacher Routes
 
@@ -72,6 +73,7 @@ Protected by middleware.
 | `/admin/teachers/new` | Create teacher |
 | `/admin/teachers/[teacherId]` | Update teacher, reset password, and assign courses |
 | `/admin/payments` | List, validate, and audit payments |
+| `/admin/certificates/template` | Manage certificate template image and text sections |
 
 ## API Routes
 

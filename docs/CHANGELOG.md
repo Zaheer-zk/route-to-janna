@@ -7,6 +7,7 @@ Added:
 - Next.js App Router project.
 - React + TypeScript.
 - Tailwind CSS.
+- Poppins app typography through Next font loading.
 - shadcn-style local UI primitives:
   - Button
   - Card
@@ -117,6 +118,8 @@ Added:
 - Dynamic-island alerts and API loading indicators now animate open from a compact pill to full size.
 - Dynamic-island alerts and API loading indicators now share one top-center root position.
 - Dynamic-island overlays now render through `document.body` portals so page/form layout cannot pull them away from viewport center.
+- Client API forms now use an immediate submission lock to prevent duplicate rapid-click requests.
+- Shared server-action submit buttons expose pending state with `aria-busy` and disabled state.
 
 ## Student Profile
 
@@ -177,8 +180,20 @@ Added:
 - Prisma adapter for PostgreSQL.
 - Models for users, courses, lectures, quizzes, payments, certificates, and blog posts.
 - `LiveSession` model.
+- `CertificateTemplate` model.
 - Payment validation fields.
 - Seed script for super admin, admin, teacher, and student users.
+
+## Certificates
+
+Added:
+
+- Admin certificate template editor at `/admin/certificates/template`.
+- Dynamic certificate background image URL.
+- Admin-managed certificate institute name, title, body text, footer note, signer, and accent color.
+- Student certificate generation after course completion.
+- Student certificate view/download page.
+- Public verification page connected to certificate records.
 
 ## Payments
 

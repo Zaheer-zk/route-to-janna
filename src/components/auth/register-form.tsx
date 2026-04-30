@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { UserPlus } from "lucide-react";
 import { signIn } from "next-auth/react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
@@ -20,9 +20,16 @@ export function RegisterForm() {
     password?: string[];
   }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submittingRef.current) {
+      return;
+    }
+
+    submittingRef.current = true;
     setError("");
     setFieldErrors({});
     setIsSubmitting(true);
@@ -60,6 +67,7 @@ export function RegisterForm() {
       nextFieldErrors.confirmPassword
     ) {
       setFieldErrors(nextFieldErrors);
+      submittingRef.current = false;
       setIsSubmitting(false);
       return;
     }
@@ -75,6 +83,7 @@ export function RegisterForm() {
 
       if (!response.ok) {
         setError(data.error ?? "Registration failed.");
+        submittingRef.current = false;
         setIsSubmitting(false);
         return;
       }
@@ -95,6 +104,7 @@ export function RegisterForm() {
       router.refresh();
     } catch {
       setError("Registration failed. Please try again.");
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
