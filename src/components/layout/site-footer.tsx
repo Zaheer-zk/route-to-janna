@@ -20,7 +20,7 @@ export function SiteFooter() {
         <div>
           <h2 className="text-lg font-semibold">{siteConfig.name}</h2>
           <p className="mt-3 max-w-md text-sm leading-6 text-white/68">
-            A secure online learning platform for Alimiyat courses, quizzes,
+            An online institute for Alimiyat courses, structured learning,
             progress tracking, and verified certificates.
           </p>
           <div className="mt-5 flex items-center gap-2 text-sm text-white/72">

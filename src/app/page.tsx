@@ -43,23 +43,23 @@ const liveCourses = [
 const instituteDetails = [
   {
     title: "Step-by-step learning",
-    description: "Students move from lecture to quiz to progress tracking without confusion.",
+    description: "Move clearly from lectures to quizzes to progress tracking without confusion.",
     icon: BookOpen,
   },
   {
-    title: "Secure student access",
-    description: "Private dashboards keep grades, lectures, and communication inside the LMS.",
+    title: "Private student dashboard",
+    description: "Keep track of your grades, lectures, and upcoming classes in one place.",
     icon: ShieldCheck,
   },
   {
     title: "Verified certificates",
-    description: "Certificates include unique IDs, QR codes, and online verification.",
+    description: "Earn certificates with unique IDs, QR codes, and online verification.",
     icon: Trophy,
   },
   {
-    title: "Future language support",
-    description: "Designed for English, Roman English, and future international languages.",
-    icon: Languages,
+    title: "Dedicated guidance",
+    description: "Structured communication with teachers ensures your questions are answered.",
+    icon: Users,
   },
 ];
 
@@ -79,10 +79,10 @@ const testimonials = [
 ];
 
 const awards = [
-  "Certificate verification ready",
-  "Secure LMS architecture",
-  "Mobile-responsive platform",
-  "Role-based admin system",
+  "Verified Alimiyat degrees",
+  "Expert, qualified instructors",
+  "Structured curriculum",
+  "Interactive live classes",
 ];
 
 export default function Home() {
@@ -101,9 +101,9 @@ export default function Home() {
               Learn Alimiyat with clarity, discipline, and verified progress.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-              {siteConfig.name} is a secure online institute platform for live
-              classes, guided lectures, quizzes, grades, progress tracking, and
-              professional certificates.
+              {siteConfig.name} offers a structured curriculum featuring live
+              classes, guided lectures, interactive quizzes, and professional
+              certificates upon completion.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
@@ -221,9 +221,9 @@ export default function Home() {
               Built for serious learning, not just video watching.
             </h2>
             <p className="mt-5 leading-7 text-white/68">
-              The LMS is designed for disciplined study: students attend live
-              classes, watch lectures, complete quizzes, receive grades, and
-              earn certificates through a controlled academic flow.
+              Our curriculum is designed for disciplined study: attend live
+              classes, watch detailed lectures, complete assignments, and earn 
+              your degree through a clear academic path.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -269,7 +269,7 @@ export default function Home() {
             </p>
             <p className="flex items-center gap-2 rounded-md bg-white/60 px-3 py-2 text-sm dark:bg-white/10">
               <ShieldCheck className="size-4 text-primary" />
-              Private LMS interaction
+              Secure academic environment
             </p>
           </div>
         </div>

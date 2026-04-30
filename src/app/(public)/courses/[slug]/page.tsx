@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getServerSession } from "next-auth";
 import { Clock, BookOpen, User as UserIcon } from "lucide-react";
 
 import { SimplePage } from "@/components/layout/simple-page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export default async function CourseDetailPage({
@@ -12,7 +14,10 @@ export default async function CourseDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, session] = await Promise.all([
+    params,
+    getServerSession(authOptions),
+  ]);
 
   const course = await db.course.findUnique({
     where: { slug },
@@ -37,6 +42,19 @@ export default async function CourseDetailPage({
     (acc, mod) => acc + mod.lectures.length,
     0
   );
+
+  let isEnrolled = false;
+  if (session?.user?.id) {
+    const enrollment = await db.enrollment.findUnique({
+      where: {
+        userId_courseId: {
+          userId: session.user.id,
+          courseId: course.id,
+        },
+      },
+    });
+    isEnrolled = !!enrollment;
+  }
 
   return (
     <SimplePage
@@ -109,9 +127,15 @@ export default async function CourseDetailPage({
                   </li>
                 )}
               </ul>
-              <Button asChild className="w-full">
-                <Link href="/checkout">Enroll Now</Link>
-              </Button>
+              {isEnrolled ? (
+                <Button asChild className="w-full" variant="outline">
+                  <Link href="/my-courses">Go to Dashboard</Link>
+                </Button>
+              ) : (
+                <Button asChild className="w-full">
+                  <Link href="/checkout">Enroll Now</Link>
+                </Button>
+              )}
             </CardContent>
           </Card>
         </div>
