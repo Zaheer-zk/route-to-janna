@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 
 import { LoginForm } from "@/components/auth/login-form";
 import { AuthShell } from "@/components/layout/auth-shell";
+import { BackButton } from "@/components/ui/back-button";
 import { authOptions } from "@/lib/auth";
 import { getRoleHome } from "@/lib/roles";
 
@@ -18,6 +19,9 @@ export default async function LoginPage() {
       title="Login"
       description="Access your student, teacher, or admin dashboard."
     >
+      <div className="mb-5">
+        <BackButton fallbackHref="/" label="Back to home" />
+      </div>
       <LoginForm />
     </AuthShell>
   );

@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 
 import { CertificateDownloadButton } from "@/components/certificates/certificate-download-button";
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { authOptions } from "@/lib/auth";
 import { getCertificateTemplate } from "@/lib/certificates";
@@ -45,12 +46,10 @@ export default async function CertificatePage({
       description="Print or save this certificate as PDF. The public verification link confirms authenticity."
     >
       <div className="mb-6 flex flex-wrap gap-3 print:hidden">
+        <BackButton fallbackHref="/certificates" label="Back to certificates" />
         <CertificateDownloadButton certificateId={certificate.certificateId} />
         <Button asChild variant="outline">
           <Link href={verificationUrl}>Open verification</Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link href="/certificates">Back to certificates</Link>
         </Button>
       </div>
 

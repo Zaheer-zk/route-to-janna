@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { ArrowLeft, PlayCircle } from "lucide-react";
+import { PlayCircle } from "lucide-react";
 
 import { LectureNotes } from "./lecture-notes";
 
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { authOptions } from "@/lib/auth";
@@ -56,12 +57,7 @@ export default async function LecturePage({
       description={`Module ${lecture.module.position}: ${lecture.module.title}`}
     >
       <div className="mb-6">
-        <Button variant="ghost" asChild className="pl-0 hover:bg-transparent hover:text-primary">
-          <Link href={`/my-courses`}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Dashboard
-          </Link>
-        </Button>
+        <BackButton fallbackHref="/my-courses" label="Back to my courses" />
       </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="flex flex-col gap-6">

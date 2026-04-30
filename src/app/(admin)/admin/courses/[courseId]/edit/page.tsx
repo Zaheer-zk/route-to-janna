@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { CourseForm } from "@/components/admin/course-form";
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { updateCourse } from "@/app/(admin)/admin/courses/actions";
 import { db } from "@/lib/db";
 
@@ -31,6 +32,9 @@ export default async function EditCoursePage({
       title="Update Course"
       description="Modify title, details, teacher, price, image, and publish status."
     >
+      <div className="mb-6">
+        <BackButton fallbackHref="/admin/courses" label="Back to courses" />
+      </div>
       <CourseForm
         action={action}
         course={course}

@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { Clock, BookOpen, User as UserIcon } from "lucide-react";
 
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { authOptions } from "@/lib/auth";
@@ -61,6 +62,9 @@ export default async function CourseDetailPage({
       title={course.title}
       description={course.summary}
     >
+      <div className="mb-6">
+        <BackButton fallbackHref="/courses" label="Back to courses" />
+      </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="flex flex-col gap-6">
           <Card>

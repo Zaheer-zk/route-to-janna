@@ -8,6 +8,7 @@ Added:
 - React + TypeScript.
 - Tailwind CSS.
 - Poppins app typography through Next font loading.
+- Reusable back button for detail and form pages.
 - shadcn-style local UI primitives:
   - Button
   - Card

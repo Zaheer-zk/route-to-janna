@@ -4,6 +4,7 @@
 
 - Home page with institute positioning.
 - Modern Poppins typography with professional fallback fonts.
+- Reusable back navigation on detail and form pages.
 - Course listing page.
 - Individual course detail page.
 - Blog/articles and Islamic Q&A placeholder.

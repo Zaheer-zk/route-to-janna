@@ -1,5 +1,6 @@
 import { CourseForm } from "@/components/admin/course-form";
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { createCourse } from "@/app/(admin)/admin/courses/actions";
 import { db } from "@/lib/db";
 
@@ -15,6 +16,9 @@ export default async function NewCoursePage() {
       title="Add Course"
       description="Create course details, pricing, teacher assignment, and publish status."
     >
+      <div className="mb-6">
+        <BackButton fallbackHref="/admin/courses" label="Back to courses" />
+      </div>
       <CourseForm
         action={createCourse}
         submitLabel="Save course and add materials"

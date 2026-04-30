@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import {
@@ -12,7 +11,7 @@ import {
   PasswordResetForm,
 } from "@/components/admin/user-admin-forms";
 import { SimplePage } from "@/components/layout/simple-page";
-import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/ui/back-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
 
@@ -52,9 +51,7 @@ export default async function TeacherDetailPage({
       description="Update teacher profile, reset password, and assign courses."
     >
       <div className="mb-6">
-        <Button asChild variant="outline">
-          <Link href="/admin/teachers">Back to teachers</Link>
-        </Button>
+        <BackButton fallbackHref="/admin/teachers" label="Back to teachers" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">

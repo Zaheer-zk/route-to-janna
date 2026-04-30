@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { updateLiveClass } from "@/app/(admin)/admin/live-classes/actions";
 import { LiveClassForm } from "@/components/admin/live-class-form";
 import { SimplePage } from "@/components/layout/simple-page";
+import { BackButton } from "@/components/ui/back-button";
 import { db } from "@/lib/db";
 
 export default async function EditLiveClassPage({
@@ -37,6 +38,9 @@ export default async function EditLiveClassPage({
       title="Edit Live Class"
       description="Update schedule, Zoom link, class type, course, student, and status."
     >
+      <div className="mb-6">
+        <BackButton fallbackHref="/admin/live-classes" label="Back to live classes" />
+      </div>
       <LiveClassForm
         action={action}
         courses={courses}
