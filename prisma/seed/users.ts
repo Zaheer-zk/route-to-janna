@@ -142,6 +142,7 @@ async function main() {
           moduleId: module1.id,
           title: "Welcome & Course Overview",
           description: "Introduction to the course structure and expectations.",
+          youtubeVideoId: "jNQXAC9IVRw", // "Me at the zoo" - first YouTube video
           position: 1,
         },
         {

@@ -8,8 +8,6 @@ import { siteConfig } from "@/config/site";
 const navItems = [
   { href: "/courses", label: "Courses" },
   { href: "/blog", label: "Articles" },
-  { href: "/donate", label: "Donate" },
-  { href: "/teacher/login", label: "Teachers" },
   { href: "/verify", label: "Verify" },
 ];
 

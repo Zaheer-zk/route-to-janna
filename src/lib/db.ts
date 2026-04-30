@@ -6,7 +6,7 @@ const globalForPrisma = globalThis as unknown as {
   prismaSchemaVersion?: string;
 };
 
-const prismaSchemaVersion = "2026-04-30-certificate-template";
+const prismaSchemaVersion = "2026-04-30-note-model";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,

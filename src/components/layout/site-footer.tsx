@@ -6,8 +6,8 @@ import { siteConfig } from "@/config/site";
 const footerLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/blog", label: "Articles" },
+  { href: "/verify", label: "Certificate Verification" },
   { href: "/donate", label: "Donate" },
-  { href: "/verify/sample-certificate", label: "Certificate Verification" },
   { href: "/login", label: "Student Login" },
   { href: "/teacher/login", label: "Teacher Login" },
   { href: "/admin/login", label: "Admin Login" },

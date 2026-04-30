@@ -75,6 +75,7 @@ model User {
   certificates  Certificate[]
   payments      Payment[]
   liveSessions  LiveSession[] @relation("StudentLiveSessions")
+  notes         Note[]
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 }
@@ -157,6 +158,7 @@ model Lecture {
   module         Module            @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   progress       LectureProgress[]
   quiz           Quiz?
+  notes          Note[]
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @updatedAt
 
@@ -301,4 +303,17 @@ model BlogPost {
   publishedAt DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  lectureId String
+  content   String   @db.Text
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lecture   Lecture  @relation(fields: [lectureId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lectureId])
 }
