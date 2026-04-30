@@ -10,7 +10,7 @@ const navItems = [
   { href: "/blog", label: "Articles" },
   { href: "/donate", label: "Donate" },
   { href: "/teacher/login", label: "Teachers" },
-  { href: "/verify/sample-certificate", label: "Verify" },
+  { href: "/verify", label: "Verify" },
 ];
 
 export function SiteHeader() {

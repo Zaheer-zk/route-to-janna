@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { authOptions } from "@/lib/auth";
 import { getCertificateTemplate } from "@/lib/certificates";
 import { db } from "@/lib/db";
+import { generateQrDataUrl } from "@/lib/qr";
 
 export default async function CertificatePage({
   params,
@@ -33,6 +34,10 @@ export default async function CertificatePage({
 
   const template = await getCertificateTemplate();
   const verificationUrl = `/verify/${certificate.certificateId}`;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const qrDataUrl = await generateQrDataUrl(
+    `${appUrl}${verificationUrl}`,
+  );
 
   return (
     <SimplePage
@@ -40,7 +45,7 @@ export default async function CertificatePage({
       description="Print or save this certificate as PDF. The public verification link confirms authenticity."
     >
       <div className="mb-6 flex flex-wrap gap-3 print:hidden">
-        <CertificateDownloadButton />
+        <CertificateDownloadButton certificateId={certificate.certificateId} />
         <Button asChild variant="outline">
           <Link href={verificationUrl}>Open verification</Link>
         </Button>
@@ -86,10 +91,16 @@ export default async function CertificatePage({
               <p className="font-semibold">Completion date</p>
               <p>{certificate.issuedAt.toLocaleDateString("en-IN")}</p>
             </div>
-            <div className="mx-auto flex size-24 items-center justify-center rounded-md border border-[#10201c]/30 bg-white/70 p-2 text-center text-[10px] leading-tight">
-              Verify online
-              <br />
-              {certificate.certificateId}
+            <div className="mx-auto flex flex-col items-center gap-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt="QR code for certificate verification"
+                className="size-24 rounded-md border border-[#10201c]/30 bg-white/70 p-1"
+                src={qrDataUrl}
+              />
+              <p className="text-[9px] text-[#10201c]/60">
+                {certificate.certificateId}
+              </p>
             </div>
             <div>
               <div className="mb-2 border-t border-[#10201c]/50 pt-2">
