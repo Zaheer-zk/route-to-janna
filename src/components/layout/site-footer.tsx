@@ -2,18 +2,22 @@ import Link from "next/link";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
-const footerLinks = [
-  { href: "/courses", label: "Courses" },
-  { href: "/blog", label: "Articles" },
-  { href: "/verify", label: "Certificate Verification" },
-  { href: "/donate", label: "Donate" },
-  { href: "/login", label: "Student Login" },
-  { href: "/teacher/login", label: "Teacher Login" },
-  { href: "/admin/login", label: "Admin Login" },
-];
+export async function SiteFooter() {
+  const session = await getServerSession(authOptions);
 
-export function SiteFooter() {
+  const footerLinks = [
+    { href: "/courses", label: "Courses" },
+    { href: "/blog", label: "Articles" },
+    { href: "/verify", label: "Certificate Verification" },
+    { href: "/donate", label: "Donate" },
+    session?.user
+      ? { href: "/post-login", label: "Dashboard" }
+      : { href: "/login", label: "Login" },
+  ];
+
   return (
     <footer className="mt-auto border-t border-white/70 bg-[#10201c] text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-[1.4fr_1fr_1fr]">

@@ -18,6 +18,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 const liveCourses = [
   {
@@ -85,7 +87,9 @@ const awards = [
   "Interactive live classes",
 ];
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession(authOptions);
+
   return (
     <main>
       <section className="relative overflow-hidden border-b border-white/70 dark:border-white/10">
@@ -111,12 +115,21 @@ export default function Home() {
                   Explore Courses <ArrowRight className="size-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline">
-                <Link href="/login">
-                  <CirclePlay className="size-4" />
-                  Student Login
-                </Link>
-              </Button>
+              {session?.user ? (
+                <Button asChild variant="outline">
+                  <Link href="/post-login">
+                    <CirclePlay className="size-4" />
+                    Go to Dashboard
+                  </Link>
+                </Button>
+              ) : (
+                <Button asChild variant="outline">
+                  <Link href="/login">
+                    <CirclePlay className="size-4" />
+                    Login
+                  </Link>
+                </Button>
+              )}
             </div>
             <div className="mt-10 grid max-w-2xl gap-3 text-sm text-muted-foreground sm:grid-cols-3">
               <p className="flex items-center gap-2">
