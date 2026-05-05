@@ -30,6 +30,8 @@
 
 - Database-backed student dashboard with enrolled courses, progress, upcoming classes, and certificates.
 - Student profile page with account details and enrolled courses.
+- Student live classes page with upcoming group and individual Zoom sessions.
+- Student Zoom join links are hidden until 15 minutes before class start.
 - My courses page.
 - Lecture player page placeholder.
 - Grades page.
@@ -63,7 +65,10 @@ Planned next:
 - Add group live sessions for a full course.
 - Add individual live sessions for a specific enrolled student.
 - Manage live classes from a dedicated admin page.
+- Filter live classes by course, status, and type.
 - Create and edit live classes connected to a course or assigned to an individual student.
+- Cancel live classes without deleting audit history.
+- Validate individual live classes against course enrollment.
 - Track live class status as scheduled, live, completed, or cancelled.
 - Manage lectures.
 - Manage quizzes.
@@ -100,6 +105,7 @@ Planned next:
 - Teacher sees assigned courses.
 - Teacher sees enrolled student counts.
 - Teacher sees upcoming course and individual live sessions.
+- Teacher live classes page with privileged Zoom access for assigned classes.
 
 Planned next:
 

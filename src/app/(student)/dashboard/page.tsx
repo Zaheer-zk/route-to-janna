@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
+import {
+  activeLiveClassStatuses,
+  getLiveClassJoinState,
+} from "@/lib/live-classes";
 
 export default async function StudentDashboardPage() {
   const session = await getServerSession(authOptions);
@@ -15,6 +19,8 @@ export default async function StudentDashboardPage() {
     redirect("/login");
   }
 
+  const now = new Date();
+  const earliestVisibleStart = new Date(now.getTime() - 2 * 60 * 60_000);
   const student = await db.user.findUnique({
     where: { id: session.user.id },
     include: {
@@ -25,7 +31,8 @@ export default async function StudentDashboardPage() {
               liveSessions: {
                 where: {
                   OR: [{ studentId: null }, { studentId: session.user.id }],
-                  startsAt: { gte: new Date() },
+                  startsAt: { gte: earliestVisibleStart },
+                  status: { in: [...activeLiveClassStatuses] },
                 },
                 orderBy: { startsAt: "asc" },
                 take: 3,
@@ -150,17 +157,35 @@ export default async function StudentDashboardPage() {
           <CardContent>
             {upcomingSessions.length > 0 ? (
               <div className="space-y-3">
-                {upcomingSessions.slice(0, 3).map((session) => (
-                  <div
-                    className="rounded-md border border-border bg-surface p-3"
-                    key={session.id}
-                  >
-                    <p className="font-medium text-foreground">{session.title}</p>
-                    <p className="mt-1 text-xs">
-                      {session.courseTitle} · {session.startsAt.toLocaleString("en-IN")}
-                    </p>
-                  </div>
-                ))}
+                {upcomingSessions.slice(0, 3).map((session) => {
+                  const joinState = getLiveClassJoinState(session);
+
+                  return (
+                    <div
+                      className="rounded-md border border-border bg-surface p-3"
+                      key={session.id}
+                    >
+                      <p className="font-medium text-foreground">{session.title}</p>
+                      <p className="mt-1 text-xs">
+                        {session.courseTitle} · {session.startsAt.toLocaleString("en-IN")}
+                      </p>
+                      {joinState.canJoin ? (
+                        <Button asChild className="mt-3 h-9 px-3 text-xs">
+                          <a href={session.zoomLink} rel="noreferrer" target="_blank">
+                            {joinState.label}
+                          </a>
+                        </Button>
+                      ) : (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          {joinState.label}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+                <Button asChild className="w-full" variant="outline">
+                  <Link href="/live-classes">View all live classes</Link>
+                </Button>
               </div>
             ) : (
               <p>No upcoming classes yet.</p>

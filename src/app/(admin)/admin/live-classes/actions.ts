@@ -118,6 +118,59 @@ function getLiveClassData(formData: FormData):
   };
 }
 
+async function validateLiveClassData(data: LiveClassData):
+  Promise<FormActionState & { ok: false } | { ok: true }> {
+  const course = await db.course.findUnique({
+    where: { id: data.courseId },
+    select: { id: true },
+  });
+
+  if (!course) {
+    return {
+      fieldErrors: { courseId: ["Select a valid course."] },
+      message: "Please select a valid course.",
+      ok: false,
+    };
+  }
+
+  if (data.type === "INDIVIDUAL" && data.studentId) {
+    const enrollment = await db.enrollment.findUnique({
+      where: {
+        userId_courseId: {
+          courseId: data.courseId,
+          userId: data.studentId,
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!enrollment) {
+      return {
+        fieldErrors: {
+          studentId: ["This student is not enrolled in the selected course."],
+        },
+        message: "Select a student enrolled in this course.",
+        ok: false,
+      };
+    }
+  }
+
+  return { ok: true };
+}
+
+function revalidateLiveClassPaths(liveClassId?: string) {
+  revalidatePath("/admin");
+  revalidatePath("/admin/live-classes");
+  revalidatePath("/dashboard");
+  revalidatePath("/live-classes");
+  revalidatePath("/teacher");
+  revalidatePath("/teacher/live-classes");
+
+  if (liveClassId) {
+    revalidatePath(`/admin/live-classes/${liveClassId}/edit`);
+  }
+}
+
 export async function createLiveClass(
   _previousState: FormActionState,
   formData: FormData,
@@ -129,12 +182,17 @@ export async function createLiveClass(
     return result;
   }
 
+  const validation = await validateLiveClassData(result.data);
+
+  if (!validation.ok) {
+    return validation;
+  }
+
   await db.liveSession.create({
     data: result.data,
   });
 
-  revalidatePath("/admin");
-  revalidatePath("/admin/live-classes");
+  revalidateLiveClassPaths();
   redirect("/admin/live-classes");
 }
 
@@ -150,13 +208,28 @@ export async function updateLiveClass(
     return result;
   }
 
+  const validation = await validateLiveClassData(result.data);
+
+  if (!validation.ok) {
+    return validation;
+  }
+
   await db.liveSession.update({
     where: { id: liveClassId },
     data: result.data,
   });
 
-  revalidatePath("/admin");
-  revalidatePath("/admin/live-classes");
-  revalidatePath(`/admin/live-classes/${liveClassId}/edit`);
+  revalidateLiveClassPaths(liveClassId);
   redirect("/admin/live-classes");
+}
+
+export async function cancelLiveClass(liveClassId: string) {
+  await requireAdmin();
+
+  await db.liveSession.update({
+    where: { id: liveClassId },
+    data: { status: "CANCELLED" },
+  });
+
+  revalidateLiveClassPaths(liveClassId);
 }

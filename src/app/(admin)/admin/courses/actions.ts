@@ -258,19 +258,73 @@ export async function createLiveSession(
     };
   }
 
+  const startsAt = new Date(data.startsAt);
+  const endsAt = data.endsAt ? new Date(data.endsAt) : null;
+
+  if (Number.isNaN(startsAt.getTime())) {
+    return {
+      fieldErrors: { startsAt: ["Enter a valid start date and time."] },
+      message: "Please enter a valid start date and time.",
+      ok: false,
+    };
+  }
+
+  if (endsAt && Number.isNaN(endsAt.getTime())) {
+    return {
+      fieldErrors: { endsAt: ["Enter a valid end date and time."] },
+      message: "Please enter a valid end date and time.",
+      ok: false,
+    };
+  }
+
+  if (endsAt && endsAt <= startsAt) {
+    return {
+      fieldErrors: { endsAt: ["End time must be after start time."] },
+      message: "Please fix the live session time.",
+      ok: false,
+    };
+  }
+
+  if (data.type === "INDIVIDUAL" && data.studentId) {
+    const enrollment = await db.enrollment.findUnique({
+      where: {
+        userId_courseId: {
+          courseId,
+          userId: data.studentId,
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!enrollment) {
+      return {
+        fieldErrors: {
+          studentId: ["This student is not enrolled in this course."],
+        },
+        message: "Select a student enrolled in this course.",
+        ok: false,
+      };
+    }
+  }
+
   await db.liveSession.create({
     data: {
       courseId,
       title: data.title,
       description: data.description || null,
       zoomLink: data.zoomLink,
-      startsAt: new Date(data.startsAt),
-      endsAt: data.endsAt ? new Date(data.endsAt) : null,
+      startsAt,
+      endsAt,
       type: data.type,
       studentId: data.type === "INDIVIDUAL" ? data.studentId || null : null,
     },
   });
 
   revalidatePath(`/admin/courses/${courseId}/materials`);
+  revalidatePath("/admin/live-classes");
+  revalidatePath("/dashboard");
+  revalidatePath("/live-classes");
+  revalidatePath("/teacher");
+  revalidatePath("/teacher/live-classes");
   return { message: "Live session added successfully.", ok: true };
 }

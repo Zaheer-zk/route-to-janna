@@ -218,8 +218,14 @@ Added:
 - Dedicated `/admin/live-classes` management page.
 - Live class create page.
 - Live class edit page.
+- Live class filters by course, status, and type.
+- Live class cancel action that keeps the session record.
 - Group session support.
 - Individual student session support.
+- Individual sessions validate that the selected student is enrolled in the selected course.
+- Student `/live-classes` page with Zoom links gated until 15 minutes before start.
+- Teacher `/teacher/live-classes` page with assigned class Zoom access.
+- Student and teacher dashboards now hide cancelled/completed sessions from upcoming lists.
 - Zoom link, date/time, course, student, type, and status storage.
 - Field-level validation for live class create and edit forms.
 

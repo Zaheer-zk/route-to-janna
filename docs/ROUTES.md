@@ -34,6 +34,7 @@ Protected by middleware.
 | `/dashboard` | Student dashboard |
 | `/profile` | Student profile and enrolled course list |
 | `/my-courses` | Enrolled courses |
+| `/live-classes` | Student upcoming live classes and gated Zoom join links |
 | `/learn/[courseId]/[lectureId]` | Lecture player |
 | `/grades` | Student grades |
 | `/certificates` | Student certificates |
@@ -46,6 +47,7 @@ Protected by middleware.
 | Route | Purpose |
 | --- | --- |
 | `/teacher` | Teacher dashboard |
+| `/teacher/live-classes` | Teacher upcoming group and individual live sessions |
 
 ## Admin Routes
 

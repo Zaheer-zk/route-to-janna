@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
+import {
+  activeLiveClassStatuses,
+  getLiveClassJoinState,
+} from "@/lib/live-classes";
 
 export default async function TeacherDashboardPage() {
   const session = await getServerSession(authOptions);
@@ -15,6 +19,8 @@ export default async function TeacherDashboardPage() {
     redirect("/teacher/login");
   }
 
+  const now = new Date();
+  const earliestVisibleStart = new Date(now.getTime() - 2 * 60 * 60_000);
   const teacher = await db.user.findUnique({
     where: { id: session.user.id },
     include: {
@@ -26,7 +32,10 @@ export default async function TeacherDashboardPage() {
             },
           },
           liveSessions: {
-            where: { startsAt: { gte: new Date() } },
+            where: {
+              startsAt: { gte: earliestVisibleStart },
+              status: { in: [...activeLiveClassStatuses] },
+            },
             include: {
               student: { select: { name: true, email: true } },
             },
@@ -154,26 +163,42 @@ export default async function TeacherDashboardPage() {
           <CardContent>
             {upcomingClasses.length > 0 ? (
               <div className="space-y-3">
-                {upcomingClasses.slice(0, 6).map((liveSession) => (
-                  <div
-                    className="rounded-md border border-border bg-surface p-3"
-                    key={liveSession.id}
-                  >
-                    <p className="font-medium text-foreground">
-                      {liveSession.title}
-                    </p>
-                    <p className="mt-1 text-xs">
-                      {liveSession.courseTitle} ·{" "}
-                      {liveSession.startsAt.toLocaleString("en-IN")}
-                    </p>
-                    <p className="mt-1 text-xs">
-                      {liveSession.type}
-                      {liveSession.student
-                        ? ` · ${liveSession.student.name ?? liveSession.student.email}`
-                        : ""}
-                    </p>
-                  </div>
-                ))}
+                {upcomingClasses.slice(0, 6).map((liveSession) => {
+                  const joinState = getLiveClassJoinState(liveSession, {
+                    privileged: true,
+                  });
+
+                  return (
+                    <div
+                      className="rounded-md border border-border bg-surface p-3"
+                      key={liveSession.id}
+                    >
+                      <p className="font-medium text-foreground">
+                        {liveSession.title}
+                      </p>
+                      <p className="mt-1 text-xs">
+                        {liveSession.courseTitle} ·{" "}
+                        {liveSession.startsAt.toLocaleString("en-IN")}
+                      </p>
+                      <p className="mt-1 text-xs">
+                        {liveSession.type}
+                        {liveSession.student
+                          ? ` · ${liveSession.student.name ?? liveSession.student.email}`
+                          : ""}
+                      </p>
+                      {joinState.canJoin ? (
+                        <Button asChild className="mt-3 h-9 px-3 text-xs">
+                          <a href={liveSession.zoomLink} rel="noreferrer" target="_blank">
+                            {joinState.label}
+                          </a>
+                        </Button>
+                      ) : null}
+                    </div>
+                  );
+                })}
+                <Button asChild className="w-full" variant="outline">
+                  <Link href="/teacher/live-classes">View all live classes</Link>
+                </Button>
               </div>
             ) : (
               <p>No upcoming classes scheduled.</p>

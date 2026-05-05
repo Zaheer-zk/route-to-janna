@@ -32,6 +32,7 @@ export default withAuth(
       "/learn",
       "/grades",
       "/certificates",
+      "/live-classes",
     ].some((route) => pathname.startsWith(route));
 
     if (isStudentRoute && role !== "STUDENT") {
@@ -57,6 +58,7 @@ export const config = {
     "/learn/:path*",
     "/grades/:path*",
     "/certificates/:path*",
+    "/live-classes/:path*",
     "/post-login",
   ],
 };
