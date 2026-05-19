@@ -45,7 +45,7 @@ async function upsertUser(data: {
 
 async function main() {
   // --- Users ---
-  const admin = await upsertUser({
+  await upsertUser({
     name: "Super Admin",
     email: "superadmin@routetojanna.test",
     password: "ChangeMe@123456",
@@ -83,14 +83,14 @@ async function main() {
       data: {
         key: "default",
         name: "Default Certificate",
-        instituteName: "Route to Janna Institute",
+        instituteName: "Route to Jannah Institute",
         certificateTitle: "Certificate of Completion",
         bodyText:
           "This certificate is proudly presented for successfully completing the course with dedication and discipline.",
         footerText:
           "This certificate can be verified online using the certificate ID.",
         signerName: "Academic Director",
-        signerTitle: "Route to Janna",
+        signerTitle: "Route to Jannah Institute",
         accentColor: "#11624f",
       },
     });

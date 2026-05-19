@@ -254,3 +254,93 @@ Added:
 - `.dockerignore`
 - Docker npm scripts
 - Docker documentation
+
+## Dependency Upgrades
+
+### 2026-05-18
+
+Upgraded (patch/minor, no breaking changes):
+
+- `next` 16.2.4 -> 16.2.6
+- `react` and `react-dom` 19.2.4 -> 19.2.6
+- `eslint-config-next` 16.2.4 -> 16.2.6
+- `tailwindcss` and `@tailwindcss/postcss` 4.2.4 -> 4.3.0
+- `tailwind-merge` 3.5.0 -> 3.6.0
+- `lucide-react` 1.14.0 -> 1.16.0
+- `zod` 4.3.6 -> 4.4.3
+- `tsx` 4.21.0 -> 4.22.1
+- `@types/node` 20.19.39 -> 20.19.41
+
+Held back (major versions with breaking changes, see `AGENTS.md`):
+
+- `eslint` 9 -> 10
+- `typescript` 5 -> 6
+- `@types/node` 20 -> 25
+
+Security:
+
+- `npm audit fix` resolved a high-severity `fast-uri` advisory and several
+  `hono` advisories (transitive Prisma build dependencies).
+- 6 moderate `postcss` advisories remain inside the copy of `postcss` bundled
+  in `next`; they are only fixable by downgrading `next`, so they are left in
+  place until Next ships a patched release. Do not run `npm audit fix --force`.
+
+Verified after upgrade: `npm run lint`, `npx tsc --noEmit`, and
+`npm run build` all pass.
+
+## Institute Content
+
+### 2026-05-19
+
+Added real Route to Jannah Institute content:
+
+- Renamed the platform to "Route to Jannah Institute" across the UI, page
+  metadata, certificate template, seed data, and documentation.
+- New public `/about` page with the institute introduction and founder
+  introduction.
+- New public `/teachers` page listing the seven qualified Salafi teachers and
+  their qualifications.
+- Site footer now shows the institute email, phone, location, and social media
+  links (WhatsApp channel and group, Instagram, Facebook, YouTube).
+- Header and footer navigation now include About and Teachers links.
+- Homepage copy updated to reflect the institute mission and real courses.
+- Seeded 9 courses via `prisma/seed/courses.ts` (`npm run db:seed:courses`):
+  five Surah Tafsir courses (Al-Fatihah, Al-Mulk, Ar-Rahman, Al-Waqi'ah,
+  An-Noor), Al-Qawa'id al-Arba', Usool al-Thalatha, Apna Aqeeda, and a
+  Personality Development Course.
+- Public course pages now linkify lecture material URLs (YouTube playlists and
+  exam forms) and display "Free" for zero-price courses.
+- The lecture player shows an "Open Lesson Material" action when a lecture has
+  external material instead of an embedded video.
+
+Institute contact: routetojannahinstituteofficial@gmail.com,
++91 89558 76511, Rajasthan, India.
+
+## Free Course Enrollment & Teacher Seeding
+
+### 2026-05-19
+
+- Free courses (`priceInr` 0) now skip the payment page. Clicking
+  "Enroll for Free" records the enrollment and a zero-amount invoice via the
+  new `enrollInFreeCourse` server action.
+- New `/courses/[slug]/enrolled` page shows the enrollment invoice details
+  (invoice number, date, course, "Paid" status, ₹0 amount) with a back button
+  and links to Courses and My Courses.
+- Paid courses are unchanged and still use the `/checkout` flow.
+- Seeded the 7 institute teachers as `TEACHER` user accounts via
+  `prisma/seed/teachers.ts` (`npm run db:seed:teachers`) so they appear in the
+  admin teacher list. Login emails are placeholders on `@routetojannah.test`
+  and should be updated to real addresses.
+
+## Site-wide Back Buttons & Fixes
+
+### 2026-05-19
+
+- `SimplePage` now renders a back button on every page that uses it, so all
+  content pages (public, student, teacher, admin) have a consistent back
+  button. The home page is intentionally excluded.
+- Removed 20 now-duplicate manual back buttons; added a back button to the
+  certificate verification search page.
+- Fixed a hydration warning by adding `suppressHydrationWarning` to `<body>`
+  in the root layout (browser extensions inject attributes there before React
+  hydrates, which is harmless but triggered the warning).

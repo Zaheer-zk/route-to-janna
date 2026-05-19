@@ -7,7 +7,6 @@ import {
   CalendarDays,
   CirclePlay,
   GraduationCap,
-  Languages,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -23,44 +22,47 @@ import { authOptions } from "@/lib/auth";
 
 const liveCourses = [
   {
-    title: "Foundations of Alimiyat",
-    status: "Current Live",
-    duration: "12 weeks",
-    description: "A structured introduction to essential Islamic sciences.",
+    title: "Surah Al-Fatihah — Tafsir",
+    status: "Open Now",
+    duration: "Self-paced",
+    description:
+      "A verse-by-verse study of the opening chapter of the Qur'an and its great lessons.",
   },
   {
-    title: "Quran Reading Planner",
-    status: "Famous Short Course",
-    duration: "4 weeks",
-    description: "A guided plan for consistent recitation and revision.",
+    title: "Surah Al-Mulk — Tafsir",
+    status: "Open Now",
+    duration: "Self-paced",
+    description:
+      "The meanings, themes, and virtues of Surah Al-Mulk, explained from authentic sources.",
   },
   {
-    title: "Islamic Q&A Methodology",
-    status: "Upcoming",
-    duration: "6 weeks",
-    description: "Learn how scholarly answers are researched and presented.",
+    title: "4-Year 'Alimiyyah Program (Ladies)",
+    status: "Admissions Open",
+    duration: "4 years",
+    description:
+      "A structured online program for sisters seeking deep Islamic knowledge from home.",
   },
 ];
 
 const instituteDetails = [
   {
-    title: "Step-by-step learning",
-    description: "Move clearly from lectures to quizzes to progress tracking without confusion.",
+    title: "Authentic curriculum",
+    description: "Correct Aqeedah, basic Fiqh, Qur'an with Tajweed, Duas, and Adab.",
     icon: BookOpen,
   },
   {
-    title: "Private student dashboard",
-    description: "Keep track of your grades, lectures, and upcoming classes in one place.",
+    title: "Safe online classes",
+    description: "A supportive environment for girls and children, learning from home.",
     icon: ShieldCheck,
   },
   {
     title: "Verified certificates",
-    description: "Earn certificates with unique IDs, QR codes, and online verification.",
+    description: "Earn certificates with unique IDs and online verification.",
     icon: Trophy,
   },
   {
-    title: "Dedicated guidance",
-    description: "Structured communication with teachers ensures your questions are answered.",
+    title: "Duroos of 'Ulama",
+    description: "Regular sittings with renowned Salafi 'Ulama and 'Alimat.",
     icon: Users,
   },
 ];
@@ -81,10 +83,10 @@ const testimonials = [
 ];
 
 const awards = [
-  "Verified Alimiyat degrees",
-  "Expert, qualified instructors",
-  "Structured curriculum",
-  "Interactive live classes",
+  "Qualified Salafi teachers",
+  "Qur'an & Tajweed",
+  "4-year 'Alimiyyah program",
+  "Safe online environment",
 ];
 
 export default async function Home() {
@@ -99,15 +101,15 @@ export default async function Home() {
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-4 py-2 text-sm font-medium text-ink-soft shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/10">
               <Sparkles className="size-4 text-accent" />
-              Alimiyat Institute
+              Online Islamic Institute
             </div>
             <h1 className="max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight text-foreground md:text-7xl">
-              Learn Alimiyat with clarity, discipline, and verified progress.
+              Authentic Islamic learning for Muslim girls and children.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-              {siteConfig.name} offers a structured curriculum featuring live
-              classes, guided lectures, interactive quizzes, and professional
-              certificates upon completion.
+              {siteConfig.name} teaches the Qur&apos;an, Tajweed, sound Aqeedah,
+              and Islamic manners in a safe online environment, upon the
+              understanding of the Salaf-us-Saliheen.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
@@ -138,11 +140,11 @@ export default async function Home() {
               </p>
               <p className="flex items-center gap-2">
                 <BadgeCheck className="size-4 text-primary" />
-                Lecture quizzes
+                Qur&apos;an with Tajweed
               </p>
               <p className="flex items-center gap-2">
                 <BadgeCheck className="size-4 text-primary" />
-                QR certificates
+                Verified certificates
               </p>
             </div>
           </div>
@@ -188,11 +190,12 @@ export default async function Home() {
               Courses
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-              Famous and Current Live Courses
+              Our Courses
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
-              Courses are designed with a clean flow from enrollment to lectures,
-              quizzes, grades, and certificates.
+              Tafsir of selected Surahs, foundational Aqeedah texts, and a
+              structured &lsquo;Alimiyyah program &mdash; open to sisters and
+              children.
             </p>
           </div>
           <Link className="text-sm font-semibold text-primary" href="/courses">
@@ -216,7 +219,7 @@ export default async function Home() {
                   {course.description}
                 </p>
                 <Button asChild variant="outline">
-                  <Link href="/courses/foundations-of-alimiyat">View details</Link>
+                  <Link href="/courses">View details</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -262,27 +265,34 @@ export default async function Home() {
             About
           </p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-            A calm digital institute for Islamic learning.
+            Nurturing young hearts upon authentic Islamic knowledge.
           </h2>
+          <Link
+            className="mt-4 inline-flex text-sm font-semibold text-primary"
+            href="/about"
+          >
+            Read more about us
+          </Link>
         </div>
         <div className="space-y-5 text-base leading-8 text-muted-foreground">
           <p>
-            The institute focuses on clear study paths, teacher-guided learning,
-            respectful communication, and measurable academic progress.
+            Route to Jannah Institute is an online platform for Muslim girls and
+            children, teaching correct Aqeedah, basic Fiqh, Qur&apos;an with
+            Tajweed, Duas, Adab, and essential Islamic manners.
           </p>
           <p>
-            Students receive a personal dashboard where courses, lecture
-            completion, quizzes, grades, and certificates are organized in a
-            simple step-by-step experience.
+            Our qualified Salafi teachers come from well-known Islamic Madaris,
+            and we regularly host duroos of renowned Salafi &lsquo;Ulama and
+            &lsquo;Alimat for students and parents alike.
           </p>
           <div className="grid gap-3 pt-2 sm:grid-cols-2">
             <p className="flex items-center gap-2 rounded-md bg-white/60 px-3 py-2 text-sm dark:bg-white/10">
               <Users className="size-4 text-primary" />
-              Student-first dashboard
+              Qualified Salafi teachers
             </p>
             <p className="flex items-center gap-2 rounded-md bg-white/60 px-3 py-2 text-sm dark:bg-white/10">
               <ShieldCheck className="size-4 text-primary" />
-              Secure academic environment
+              Safe online environment
             </p>
           </div>
         </div>

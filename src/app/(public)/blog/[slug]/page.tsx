@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { db } from "@/lib/db";
 
@@ -24,9 +23,6 @@ export default async function ArticlePage({
 
   return (
     <SimplePage title={article.title} description={article.excerpt}>
-      <div className="mb-6">
-        <BackButton fallbackHref="/blog" label="Back to articles" />
-      </div>
       <Card>
         <CardContent className="whitespace-pre-wrap p-6 text-base leading-8 text-foreground">
           {article.content}

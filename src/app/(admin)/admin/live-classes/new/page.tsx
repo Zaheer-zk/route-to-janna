@@ -1,7 +1,6 @@
 import { createLiveClass } from "@/app/(admin)/admin/live-classes/actions";
 import { LiveClassForm } from "@/components/admin/live-class-form";
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { db } from "@/lib/db";
 
 export default async function NewLiveClassPage() {
@@ -22,9 +21,6 @@ export default async function NewLiveClassPage() {
       title="Create Live Class"
       description="Schedule a Zoom class connected to a course or an individual student."
     >
-      <div className="mb-6">
-        <BackButton fallbackHref="/admin/live-classes" label="Back to live classes" />
-      </div>
       <LiveClassForm
         action={createLiveClass}
         courses={courses}

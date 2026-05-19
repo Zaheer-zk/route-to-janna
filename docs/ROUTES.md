@@ -7,6 +7,8 @@
 | `/` | Home page |
 | `/courses` | Course listing |
 | `/courses/[slug]` | Public course details |
+| `/about` | Institute and founder introduction |
+| `/teachers` | Institute teachers and qualifications |
 | `/blog` | Articles and Q&A |
 | `/blog/[slug]` | Public article detail |
 | `/donate` | Donations, not zakat |

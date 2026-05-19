@@ -25,7 +25,10 @@ export default async function CoursesPage() {
             <CardHeader>
               <CardTitle>{course.title}</CardTitle>
               <p className="text-sm text-muted-foreground">
-                {course.duration} · ₹{course.priceInr.toLocaleString("en-IN")}
+                {course.duration} ·{" "}
+                {course.priceInr === 0
+                  ? "Free"
+                  : `₹${course.priceInr.toLocaleString("en-IN")}`}
               </p>
             </CardHeader>
             <CardContent>

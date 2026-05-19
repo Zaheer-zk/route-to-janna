@@ -11,7 +11,6 @@ import {
   PasswordResetForm,
 } from "@/components/admin/user-admin-forms";
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
 
@@ -54,9 +53,6 @@ export default async function StudentDetailPage({
       title="Manage Student"
       description="Update student profile, reset password, and manage course enrollments."
     >
-      <div className="mb-6">
-        <BackButton fallbackHref="/admin/students" label="Back to students" />
-      </div>
 
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
         <div className="space-y-5">

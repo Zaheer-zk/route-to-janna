@@ -1,8 +1,8 @@
-# Route to Janna LMS — Project Exploration
+# Route to Jannah Institute LMS — Project Exploration
 
 ## Overview
 
-**Route to Janna** is a custom, open-source **Learning Management System (LMS)** built for an Alimiyat (Islamic studies) institute. It's a full-stack Next.js 16 application serving four user roles through a single codebase: **public visitors**, **students**, **teachers**, and **admins**.
+**Route to Jannah Institute** is a custom, open-source **Learning Management System (LMS)** built for an Alimiyat (Islamic studies) institute. It's a full-stack Next.js 16 application serving four user roles through a single codebase: **public visitors**, **students**, **teachers**, and **admins**.
 
 > [!NOTE]
 > The project is at an early stage (3 commits on `main`), but already has a substantial feature set with ~123 TypeScript/TSX source files and a rich Prisma schema.

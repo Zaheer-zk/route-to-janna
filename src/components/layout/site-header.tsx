@@ -7,6 +7,8 @@ import { siteConfig } from "@/config/site";
 
 const navItems = [
   { href: "/courses", label: "Courses" },
+  { href: "/about", label: "About" },
+  { href: "/teachers", label: "Teachers" },
   { href: "/blog", label: "Articles" },
   { href: "/verify", label: "Verify" },
 ];

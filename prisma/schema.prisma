@@ -264,12 +264,12 @@ model CertificateTemplate {
   key                String   @unique @default("default")
   name               String   @default("Default Certificate")
   backgroundImageUrl String?
-  instituteName      String   @default("Route to Janna Institute")
+  instituteName      String   @default("Route to Jannah Institute")
   certificateTitle   String   @default("Certificate of Completion")
   bodyText           String   @default("This certificate is proudly presented for successfully completing the course.")
   footerText         String   @default("This certificate can be verified online using the certificate ID.")
   signerName         String   @default("Academic Director")
-  signerTitle        String   @default("Route to Janna")
+  signerTitle        String   @default("Route to Jannah Institute")
   accentColor        String   @default("#11624f")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt

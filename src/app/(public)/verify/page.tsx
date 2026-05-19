@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, Search } from "lucide-react";
 
+import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,6 +24,9 @@ export default function VerifyPage() {
 
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 py-16">
+      <div className="mb-6 w-full">
+        <BackButton />
+      </div>
       <div className="mb-6 flex size-16 items-center justify-center rounded-full bg-primary/10">
         <BadgeCheck className="size-8 text-primary" />
       </div>

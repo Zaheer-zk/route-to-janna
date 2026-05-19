@@ -18,8 +18,13 @@ npm run db:migrate
 npm run db:deploy
 npm run db:studio
 npm run db:seed
+npm run db:seed:courses
 npx prisma db push
 ```
+
+`db:seed` seeds the default users and certificate template. `db:seed:courses`
+seeds the institute courses (Surah Tafsir series, Aqeedah texts, and the
+Personality Development Course). Both scripts are idempotent.
 
 ## Current Models
 

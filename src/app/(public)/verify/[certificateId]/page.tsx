@@ -2,7 +2,6 @@ import Link from "next/link";
 import { BadgeCheck, Download, ShieldX } from "lucide-react";
 
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
@@ -30,9 +29,6 @@ export default async function VerifyCertificatePage({
       title="Certificate Verification"
       description={`Verification result for certificate ID: ${certificateId}`}
     >
-      <div className="mb-6">
-        <BackButton fallbackHref="/verify" label="Back to verification" />
-      </div>
       <Card
         className={
           isValid
@@ -100,7 +96,7 @@ export default async function VerifyCertificatePage({
                 </div>
               </div>
               <p className="text-sm text-muted-foreground">
-                This certificate was issued by Route to Janna Institute and is
+                This certificate was issued by Route to Jannah Institute and is
                 verified as authentic.
               </p>
             </div>

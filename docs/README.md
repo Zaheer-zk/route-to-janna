@@ -1,7 +1,7 @@
 # Project Documentation
 
 This folder tracks the main decisions, routes, credentials, modules, and changes
-for the Route to Janna LMS.
+for the Route to Jannah Institute LMS.
 
 ## Documents
 

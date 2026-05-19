@@ -1,4 +1,4 @@
-# Route to Janna LMS
+# Route to Jannah Institute LMS
 
 Custom open-source LMS foundation for an Alimiyat institute.
 
@@ -20,6 +20,8 @@ npm run build
 npm run db:generate
 npm run db:migrate
 npm run db:deploy
+npm run db:seed
+npm run db:seed:courses
 ```
 
 ## Project Docs

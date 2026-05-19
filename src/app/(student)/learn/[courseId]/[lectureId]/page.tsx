@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth";
-import { PlayCircle } from "lucide-react";
+import { ExternalLink, PlayCircle } from "lucide-react";
 
 import { LectureNotes } from "./lecture-notes";
 
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { authOptions } from "@/lib/auth";
@@ -56,9 +55,6 @@ export default async function LecturePage({
       title={lecture.title}
       description={`Module ${lecture.module.position}: ${lecture.module.title}`}
     >
-      <div className="mb-6">
-        <BackButton fallbackHref="/my-courses" label="Back to my courses" />
-      </div>
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="flex flex-col gap-6">
           {lecture.youtubeVideoId ? (
@@ -70,6 +66,22 @@ export default async function LecturePage({
                 src={`https://www.youtube.com/embed/${lecture.youtubeVideoId}?rel=0`}
                 title={lecture.title}
               />
+            </div>
+          ) : lecture.materialUrl ? (
+            <div className="flex aspect-video flex-col items-center justify-center gap-4 rounded-lg border border-border bg-muted px-6 text-center">
+              <p className="text-muted-foreground">
+                This lesson is delivered through external course material.
+              </p>
+              <Button asChild>
+                <a
+                  href={lecture.materialUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  Open Lesson Material
+                </a>
+              </Button>
             </div>
           ) : (
             <div className="flex aspect-video items-center justify-center rounded-lg border border-border bg-muted">

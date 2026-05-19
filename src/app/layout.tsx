@@ -5,6 +5,7 @@ import { AuthProvider } from "@/components/providers/auth-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -15,8 +16,11 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Route to Janna LMS",
-  description: "A secure learning platform for Alimiyat courses.",
+  title: {
+    default: `${siteConfig.name} — Online Islamic Learning`,
+    template: `%s — ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -28,6 +32,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body
         className={`${poppins.variable} flex min-h-full flex-col bg-background text-foreground`}
+        suppressHydrationWarning
       >
         <ThemeProvider>
           <AuthProvider>

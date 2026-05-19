@@ -4,12 +4,15 @@
 
 - Home page with institute positioning.
 - Modern Poppins typography with professional fallback fonts.
-- Reusable back navigation on detail and form pages.
-- Course listing page.
-- Individual course detail page.
+- Reusable back navigation on every page (built into the shared page layout).
+- About page with the institute introduction and founder introduction.
+- Teachers page listing qualified Salafi teachers and their qualifications.
+- Course listing page (shows "Free" for zero-price courses).
+- Individual course detail page with lecture material links (video playlists and exams).
 - Blog/articles and Islamic Q&A placeholder.
 - Donation page with "not for zakat" disclaimer.
 - Public certificate verification page.
+- Site footer with institute email, phone, location, and social media links.
 
 ## Authentication
 
@@ -33,6 +36,7 @@
 - Student live classes page with upcoming group and individual Zoom sessions.
 - Student Zoom join links are hidden until 15 minutes before class start.
 - My courses page.
+- Free course self-enrollment that skips the payment page and issues a zero-amount invoice.
 - Lecture player page placeholder.
 - Grades page.
 - Certificates page.

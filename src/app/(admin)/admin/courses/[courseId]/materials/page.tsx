@@ -12,7 +12,6 @@ import {
   ModuleForm,
 } from "@/components/admin/course-material-forms";
 import { SimplePage } from "@/components/layout/simple-page";
-import { BackButton } from "@/components/ui/back-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
@@ -67,7 +66,6 @@ export default async function CourseMaterialsPage({
       description={`Manage modules, lecture materials, links, and YouTube videos for ${course.title}.`}
     >
       <div className="mb-6 flex flex-wrap gap-3">
-        <BackButton fallbackHref="/admin/courses" label="Back to courses" />
         <Button asChild variant="outline">
           <Link href={`/admin/courses/${course.id}/edit`}>Edit course details</Link>
         </Button>
